@@ -19,6 +19,7 @@
     "build": "npm run build:renderer && npm run build:electron",
     "build:renderer": "astro build",
     "build:electron": "tsc --project tsconfig.main.json && tsc --project tsconfig.preload.json",
+    "test": "node --test",
     "typecheck": "astro check && tsc --noEmit --project tsconfig.main.json && tsc --noEmit --project tsconfig.preload.json",
     "lint": "npm run lint:js && npm run lint:css",
     "lint:fix": "npm run lint:js:fix && npm run lint:css:fix",

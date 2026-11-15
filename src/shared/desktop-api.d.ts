@@ -6,8 +6,15 @@ export type DesktopApi = {
   listProjects: () => Promise<ProjectSummary[]>
   saveProject: (project: ProjectRecord) => Promise<void>
   listLoopPresets: (projectId: string) => Promise<SavedLoopPreset[]>
-  saveLoopPreset: (preset: SavedLoopPreset) => Promise<void>
-  deleteLoopPreset: (preset: Pick<SavedLoopPreset, 'projectId' | 'name'>) => Promise<void>
+  saveLoopPreset: (preset: SavedLoopPreset, overwrite: boolean) => Promise<SavedLoopPreset>
+  renameLoopPreset: (request: {
+    projectId: string
+    id: string
+    newName: string
+    overwrite: boolean
+  }) => Promise<void>
+  reorderLoopPresets: (request: { projectId: string; ids: string[] }) => Promise<void>
+  deleteLoopPreset: (preset: Pick<SavedLoopPreset, 'projectId' | 'id'>) => Promise<void>
   deleteProject: (projectId: string) => Promise<void>
   addSampleProjects: () => Promise<ProjectRecord[]>
   findProjectByHash: (fileHash: string) => Promise<ProjectRecord | null>

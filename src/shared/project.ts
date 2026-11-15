@@ -28,10 +28,21 @@ export const loopSettingsSchema = z.discriminatedUnion('mode', [
 
 export const loopPresetReferenceSchema = z.strictObject({
   projectId: z.string(),
-  name: z.string().trim().min(1).max(100),
+  id: z.string().min(1),
+})
+
+export const renameLoopPresetSchema = loopPresetReferenceSchema.extend({
+  newName: z.string().trim().min(1).max(100),
+  overwrite: z.boolean(),
+})
+
+export const reorderLoopPresetsSchema = z.strictObject({
+  projectId: z.string(),
+  ids: z.array(z.string().min(1)),
 })
 
 export const savedLoopPresetSchema = loopPresetReferenceSchema.extend({
+  name: z.string().trim().min(1).max(100),
   loopSettings: loopSettingsSchema,
 })
 

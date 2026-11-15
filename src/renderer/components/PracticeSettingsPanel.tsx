@@ -5,7 +5,7 @@ import { formatDuration } from '../lib/format'
 import { HelpTooltip } from './HelpTooltip'
 import { LoopModeSelector } from './LoopModeSelector'
 import { Button, IconButton } from './Button'
-import { LoopPresetDialog } from './LoopPresetDialog'
+import { SaveLoopPresetDialog } from './SaveLoopPresetDialog'
 import { LoadLoopPresetDialog } from './LoadLoopPresetDialog'
 import styles from './PracticeSettingsPanel.module.css'
 
@@ -24,10 +24,12 @@ type PracticeSettingsPanelProps = {
   onDefaultPrerollChange: (value: number) => void
   onLoopModeChange: (mode: LoopMode) => void
   onLoopRangeChange: (range: [number, number]) => void
-  onDeleteLoopPreset: (name: string) => Promise<void>
+  onDeleteLoopPreset: (id: string) => Promise<void>
+  onRenameLoopPreset: (id: string, newName: string, overwrite: boolean) => Promise<void>
+  onReorderLoopPresets: (ids: string[]) => Promise<void>
   onLoadLoopPreset: (preset: SavedLoopPreset) => void
   onNotice: (message: string) => void
-  onSaveLoopPreset: (name: string) => Promise<void>
+  onSaveLoopPreset: (name: string, overwrite: boolean) => Promise<void>
   loopPresets: SavedLoopPreset[]
   segments: StoredSegment[]
 }
@@ -46,6 +48,8 @@ export function PracticeSettingsPanel({
   onLoopModeChange,
   onLoopRangeChange,
   onDeleteLoopPreset,
+  onRenameLoopPreset,
+  onReorderLoopPresets,
   onLoadLoopPreset,
   onNotice,
   onSaveLoopPreset,
@@ -116,7 +120,8 @@ export function PracticeSettingsPanel({
   return (
     <section className={styles.root} aria-label="Track practice settings">
       {savePresetDialogOpen && (
-        <LoopPresetDialog
+        <SaveLoopPresetDialog
+          existingNames={loopPresets.map((preset) => preset.name)}
           onClose={() => setSavePresetDialogOpen(false)}
           onSave={onSaveLoopPreset}
         />
@@ -126,6 +131,8 @@ export function PracticeSettingsPanel({
           presets={loopPresets}
           onClose={() => setLoadPresetDialogOpen(false)}
           onDelete={onDeleteLoopPreset}
+          onRename={onRenameLoopPreset}
+          onReorder={onReorderLoopPresets}
           onLoad={onLoadLoopPreset}
         />
       )}

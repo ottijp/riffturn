@@ -59,13 +59,27 @@ export function listLoopPresets(projectId: string): Promise<SavedLoopPreset[]> {
   return api().listLoopPresets(projectId)
 }
 
-export function saveLoopPreset(preset: SavedLoopPreset): Promise<void> {
-  return api().saveLoopPreset(preset)
+export function saveLoopPreset(
+  preset: SavedLoopPreset,
+  overwrite: boolean,
+): Promise<SavedLoopPreset> {
+  return api().saveLoopPreset(preset, overwrite)
 }
 
-export function deleteLoopPreset(
-  preset: Pick<SavedLoopPreset, 'projectId' | 'name'>,
-): Promise<void> {
+export function renameLoopPreset(request: {
+  projectId: string
+  id: string
+  newName: string
+  overwrite: boolean
+}): Promise<void> {
+  return api().renameLoopPreset(request)
+}
+
+export function reorderLoopPresets(request: { projectId: string; ids: string[] }): Promise<void> {
+  return api().reorderLoopPresets(request)
+}
+
+export function deleteLoopPreset(preset: Pick<SavedLoopPreset, 'projectId' | 'id'>): Promise<void> {
   return api().deleteLoopPreset(preset)
 }
 

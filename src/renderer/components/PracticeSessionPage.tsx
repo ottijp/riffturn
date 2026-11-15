@@ -441,9 +441,12 @@ export function PracticeSessionPage({ buildYear }: { buildYear: number }) {
           const deletedId = segments.deleteSelected()
           if (deletedId) settings.clearLoopForSegment(deletedId)
         }}
-        onDeleteLoopPreset={async (name) => {
-          await loopPresets.remove(name)
-          setNotice(`Deleted “${name}”.`)
+        onRenameLoopPreset={loopPresets.rename}
+        onReorderLoopPresets={loopPresets.reorder}
+        onDeleteLoopPreset={async (id) => {
+          const name = loopPresets.presets.find((preset) => preset.id === id)?.name
+          await loopPresets.remove(id)
+          setNotice(name ? `Deleted “${name}”.` : 'Deleted loop setting.')
         }}
         onLoopModeChange={settings.setLoopMode}
         onLoopRangeChange={settings.setLoopRange}
@@ -467,8 +470,8 @@ export function PracticeSessionPage({ buildYear }: { buildYear: number }) {
           transport.seek(segment.start)
         }}
         onSetSingleSegmentLoop={setSingleSegmentLoop}
-        onSaveLoopPreset={async (name) => {
-          await loopPresets.save(name, settings.loopSettings)
+        onSaveLoopPreset={async (name, overwrite) => {
+          await loopPresets.save(name, settings.loopSettings, overwrite)
           setNotice(`Saved “${name}”.`)
         }}
         onStartPractice={() => transport.startPractice(settings.loopRange[0])}

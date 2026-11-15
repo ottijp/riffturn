@@ -2,6 +2,8 @@ import { ipcMain } from 'electron'
 import {
   loopPresetReferenceSchema,
   projectRecordSchema,
+  renameLoopPresetSchema,
+  reorderLoopPresetsSchema,
   savedLoopPresetSchema,
 } from '../../shared/project.js'
 import type { ProjectRepository } from '../repository/project-repository.cjs'
@@ -32,16 +34,28 @@ export function registerProjectIpc(
   ipcMain.handle('loop-presets:list', (_event, projectId: string) => {
     return projects.listLoopPresets(projectId)
   })
-  ipcMain.handle('loop-presets:save', (_event, preset: unknown) => {
+  ipcMain.handle('loop-presets:save', (_event, preset: unknown, overwrite: unknown) => {
     const result = savedLoopPresetSchema.safeParse(preset)
     if (!result.success) throw new Error('Invalid loop preset.')
     if (!projects.get(result.data.projectId)) throw new Error('Project not found.')
-    projects.saveLoopPreset(result.data)
+    if (typeof overwrite !== 'boolean') throw new Error('Invalid overwrite flag.')
+    return projects.saveLoopPreset(result.data, overwrite)
   })
   ipcMain.handle('loop-presets:delete', (_event, preset: unknown) => {
     const result = loopPresetReferenceSchema.safeParse(preset)
     if (!result.success) throw new Error('Invalid loop preset.')
-    projects.deleteLoopPreset(result.data.projectId, result.data.name)
+    projects.deleteLoopPreset(result.data.projectId, result.data.id)
+  })
+  ipcMain.handle('loop-presets:rename', (_event, request: unknown) => {
+    const result = renameLoopPresetSchema.safeParse(request)
+    if (!result.success) throw new Error('Invalid loop setting rename.')
+    const { projectId, id, newName, overwrite } = result.data
+    projects.renameLoopPreset(projectId, id, newName, overwrite)
+  })
+  ipcMain.handle('loop-presets:reorder', (_event, request: unknown) => {
+    const result = reorderLoopPresetsSchema.safeParse(request)
+    if (!result.success) throw new Error('Invalid loop setting order.')
+    projects.reorderLoopPresets(result.data.projectId, result.data.ids)
   })
   ipcMain.handle('projects:delete', async (_event, projectId: string) => {
     const project = projects.get(projectId)

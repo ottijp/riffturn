@@ -1,14 +1,19 @@
 import { useState, type FormEvent } from 'react'
 import { Dialog } from './Dialog'
-import styles from './LoopPresetDialog.module.css'
+import styles from './SaveLoopPresetDialog.module.css'
 import { Button } from './Button'
 
-type LoopPresetDialogProps = {
+type SaveLoopPresetDialogProps = {
   onClose: () => void
-  onSave: (name: string) => Promise<void>
+  onSave: (name: string, overwrite: boolean) => Promise<void>
+  existingNames: string[]
 }
 
-export function LoopPresetDialog({ onClose, onSave }: LoopPresetDialogProps) {
+export function SaveLoopPresetDialog({
+  onClose,
+  onSave,
+  existingNames,
+}: SaveLoopPresetDialogProps) {
   const [name, setName] = useState('')
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
@@ -20,10 +25,12 @@ export function LoopPresetDialog({ onClose, onSave }: LoopPresetDialogProps) {
       setError('Enter a name for this loop setting.')
       return
     }
+    const overwrite = existingNames.includes(nextName)
+    if (overwrite && !window.confirm(`Replace “${nextName}”?`)) return
     setSaving(true)
     setError('')
     try {
-      await onSave(nextName)
+      await onSave(nextName, overwrite)
       onClose()
     } catch {
       setError('Could not save this loop setting.')

@@ -3,8 +3,8 @@ name: Checks
 on: push
 
 jobs:
-  run-linters:
-    name: Run linters
+  run-checks:
+    name: Run checks
     runs-on: ubuntu-latest
 
     steps:
@@ -28,6 +28,9 @@ jobs:
 
       - name: Run typecheck
         run: npm run typecheck
+
+      - name: Run tests
+        run: npm test
 
   run-license-checker:
     name: Run license checker

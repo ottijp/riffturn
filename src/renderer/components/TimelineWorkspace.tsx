@@ -26,7 +26,9 @@ type TimelineWorkspaceProps = {
   onDefaultPostrollChange: (value: number) => void
   onDefaultPrerollChange: (value: number) => void
   onDeleteSegment: () => void
-  onDeleteLoopPreset: (name: string) => Promise<void>
+  onDeleteLoopPreset: (id: string) => Promise<void>
+  onRenameLoopPreset: (id: string, newName: string, overwrite: boolean) => Promise<void>
+  onReorderLoopPresets: (ids: string[]) => Promise<void>
   onLoopModeChange: (mode: LoopMode) => void
   onLoopRangeChange: (range: [number, number]) => void
   onLoadLoopPreset: (preset: SavedLoopPreset) => void
@@ -40,7 +42,7 @@ type TimelineWorkspaceProps = {
   onSegmentSpeedChange: (speed: number) => void
   onSeekToTimelineSegment: (segment: StoredSegment) => void
   onSetSingleSegmentLoop: (segment: StoredSegment) => void
-  onSaveLoopPreset: (name: string) => Promise<void>
+  onSaveLoopPreset: (name: string, overwrite: boolean) => Promise<void>
   onStartPractice: () => void
   onTogglePlayback: () => void
   playing: boolean
@@ -73,6 +75,8 @@ export function TimelineWorkspace({
   onDefaultPrerollChange,
   onDeleteSegment,
   onDeleteLoopPreset,
+  onRenameLoopPreset,
+  onReorderLoopPresets,
   onLoopModeChange,
   onLoopRangeChange,
   onLoadLoopPreset,
@@ -175,6 +179,8 @@ export function TimelineWorkspace({
           onDefaultPostrollChange={onDefaultPostrollChange}
           onDefaultPrerollChange={onDefaultPrerollChange}
           onDeleteLoopPreset={onDeleteLoopPreset}
+          onRenameLoopPreset={onRenameLoopPreset}
+          onReorderLoopPresets={onReorderLoopPresets}
           onLoadLoopPreset={onLoadLoopPreset}
           onLoopModeChange={onLoopModeChange}
           onLoopRangeChange={onLoopRangeChange}

@@ -50,7 +50,7 @@ type LoopRow = {
   end_segment_id: string | null
 }
 
-type LoopPresetRow = LoopRow & { name: string }
+type LoopPresetRow = LoopRow & { id: string; name: string }
 
 function invalidLoopSettings(row: LoopRow | undefined, projectId?: string): Error {
   return new Error(
@@ -60,7 +60,7 @@ function invalidLoopSettings(row: LoopRow | undefined, projectId?: string): Erro
 
 export interface ProjectRepository {
   delete(projectId: string): void
-  deleteLoopPreset(projectId: string, name: string): void
+  deleteLoopPreset(projectId: string, id: string): void
   findByHash(fileHash: string): ProjectRecord | null
   get(projectId: string): ProjectRecord | null
   hasSampleProjectsSeeded(): boolean
@@ -68,7 +68,9 @@ export interface ProjectRepository {
   markSampleProjectsSeeded(): void
   listLoopPresets(projectId: string): SavedLoopPreset[]
   save(project: ProjectRecord): void
-  saveLoopPreset(preset: SavedLoopPreset): void
+  saveLoopPreset(preset: SavedLoopPreset, overwrite: boolean): SavedLoopPreset
+  renameLoopPreset(projectId: string, id: string, newName: string, overwrite: boolean): void
+  reorderLoopPresets(projectId: string, ids: string[]): void
 }
 
 function loopSettingsFromRow(row: LoopRow): LoopSettings {
@@ -135,7 +137,7 @@ export function createProjectRepository(database: ApplicationDatabase): ProjectR
     'SELECT * FROM project_loop_settings WHERE project_id = ?',
   )
   const listLoopPresets = database.prepare<[string], LoopPresetRow>(
-    'SELECT * FROM loop_presets WHERE project_id = ? ORDER BY name COLLATE NOCASE ASC',
+    'SELECT * FROM loop_presets WHERE project_id = ? ORDER BY position ASC, name COLLATE NOCASE ASC, name ASC',
   )
   const saveProject = database.prepare(`
     INSERT INTO projects(
@@ -171,8 +173,8 @@ export function createProjectRepository(database: ApplicationDatabase): ProjectR
   `)
   const saveLoopPreset = database.prepare(`
     INSERT INTO loop_presets(
-      project_id, name, mode, time_start_seconds, time_end_seconds, start_segment_id, end_segment_id
-    ) VALUES (?, ?, ?, ?, ?, ?, ?)
+      id, project_id, name, mode, time_start_seconds, time_end_seconds, start_segment_id, end_segment_id, position
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, (SELECT COALESCE(MAX(position) + 1, 0) FROM loop_presets WHERE project_id = ?))
     ON CONFLICT(project_id, name) DO UPDATE SET
       mode = excluded.mode,
       time_start_seconds = excluded.time_start_seconds,
@@ -181,7 +183,13 @@ export function createProjectRepository(database: ApplicationDatabase): ProjectR
       end_segment_id = excluded.end_segment_id
   `)
   const deleteLoopPreset = database.prepare(
-    'DELETE FROM loop_presets WHERE project_id = ? AND name = ?',
+    'DELETE FROM loop_presets WHERE project_id = ? AND id = ?',
+  )
+  const renamePreset = database.prepare(
+    'UPDATE loop_presets SET name = ? WHERE project_id = ? AND id = ?',
+  )
+  const updatePresetPosition = database.prepare(
+    'UPDATE loop_presets SET position = ? WHERE project_id = ? AND id = ?',
   )
   const deleteProject = database.prepare('DELETE FROM projects WHERE project_id = ?')
 
@@ -196,8 +204,8 @@ export function createProjectRepository(database: ApplicationDatabase): ProjectR
     delete(projectId) {
       deleteProject.run(projectId)
     },
-    deleteLoopPreset(projectId, name) {
-      deleteLoopPreset.run(projectId, name)
+    deleteLoopPreset(projectId, id) {
+      deleteLoopPreset.run(projectId, id)
     },
     findByHash(fileHash) {
       return load(findProjectByHash.get(fileHash))
@@ -225,6 +233,7 @@ export function createProjectRepository(database: ApplicationDatabase): ProjectR
       return listLoopPresets.all(projectId).map((row) => {
         const result = savedLoopPresetSchema.safeParse({
           projectId: row.project_id,
+          id: row.id,
           name: row.name,
           loopSettings: loopSettingsFromRow(row),
         })
@@ -283,9 +292,40 @@ export function createProjectRepository(database: ApplicationDatabase): ProjectR
         )
       else insertLoopSettings.run(project.projectId, 'none', null, null, null, null)
     }),
-    saveLoopPreset(preset) {
+    renameLoopPreset: database.transaction(
+      (projectId: string, id: string, newName: string, overwrite: boolean) => {
+        const rows = listLoopPresets.all(projectId)
+        const source = rows.find((row) => row.id === id)
+        if (!source) throw new Error('Loop setting not found.')
+        if (source.name === newName) return
+        const target = rows.find((row) => row.name === newName)
+        if (target) {
+          if (!overwrite) throw new Error('Loop setting already exists.')
+          deleteLoopPreset.run(projectId, target.id)
+        }
+        renamePreset.run(newName, projectId, id)
+      },
+    ),
+    reorderLoopPresets: database.transaction((projectId: string, ids: string[]) => {
+      const rows = listLoopPresets.all(projectId)
+      const actualIds = new Set(rows.map((row) => row.id))
+      if (
+        ids.length !== rows.length ||
+        new Set(ids).size !== ids.length ||
+        ids.some((id) => !actualIds.has(id))
+      )
+        throw new Error('Loop settings have changed.')
+      ids.forEach((id, index) => updatePresetPosition.run(index, projectId, id))
+    }),
+    saveLoopPreset: database.transaction((preset: SavedLoopPreset, overwrite: boolean) => {
+      if (
+        !overwrite &&
+        listLoopPresets.all(preset.projectId).some((row) => row.name === preset.name)
+      )
+        throw new Error('Loop setting already exists.')
       if (preset.loopSettings.mode === 'time')
         saveLoopPreset.run(
+          preset.id,
           preset.projectId,
           preset.name,
           'time',
@@ -293,9 +333,11 @@ export function createProjectRepository(database: ApplicationDatabase): ProjectR
           preset.loopSettings.endSeconds,
           null,
           null,
+          preset.projectId,
         )
       else if (preset.loopSettings.mode === 'segment')
         saveLoopPreset.run(
+          preset.id,
           preset.projectId,
           preset.name,
           'segment',
@@ -303,8 +345,28 @@ export function createProjectRepository(database: ApplicationDatabase): ProjectR
           null,
           preset.loopSettings.startSegmentId,
           preset.loopSettings.endSegmentId,
+          preset.projectId,
         )
-      else saveLoopPreset.run(preset.projectId, preset.name, 'none', null, null, null, null)
-    },
+      else
+        saveLoopPreset.run(
+          preset.id,
+          preset.projectId,
+          preset.name,
+          'none',
+          null,
+          null,
+          null,
+          null,
+          preset.projectId,
+        )
+      const row = listLoopPresets.all(preset.projectId).find((item) => item.name === preset.name)
+      if (!row) throw new Error('Saved loop setting not found.')
+      return savedLoopPresetSchema.parse({
+        id: row.id,
+        projectId: row.project_id,
+        name: row.name,
+        loopSettings: loopSettingsFromRow(row),
+      })
+    }),
   }
 }
