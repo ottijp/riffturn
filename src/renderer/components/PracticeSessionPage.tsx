@@ -14,7 +14,6 @@ import { useProjects } from '../hooks/useProjects'
 import { useSegmentEditor } from '../hooks/useSegmentEditor'
 import { useWaveform } from '../hooks/useWaveform'
 import styles from '../App.module.css'
-import { AppFooter } from './AppFooter'
 import { AppHeader } from './AppHeader'
 import { AudioReloadPrompt } from './AudioReloadPrompt'
 import { ProjectDrawer } from './ProjectDrawer'
@@ -501,7 +500,6 @@ export function PracticeSessionPage({ buildYear }: { buildYear: number }) {
         }}
         onLoadedMetadata={onLoadedMetadata}
       />
-      <AppFooter buildYear={buildYear} />
     </main>
   )
 }
