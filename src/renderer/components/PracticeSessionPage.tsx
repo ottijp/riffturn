@@ -1,12 +1,7 @@
 import { useEffect, useRef, useState, type SyntheticEvent } from 'react'
 import type { ProjectRecord, ProjectSummary, StoredSegment } from '../../shared/project'
-import {
-  chooseAudioFile,
-  findProjectByHash,
-  getProject,
-  inspectAudioFile,
-  readAudioFile,
-} from '../lib/desktop'
+import { desktopApi } from '../lib/desktop'
+import { readAudioFile } from '../lib/audio-file'
 import { useAudioTransport } from '../hooks/useAudioTransport'
 import { useLoopPresets } from '../hooks/useLoopPresets'
 import { usePracticeSettings } from '../hooks/usePracticeSettings'
@@ -88,8 +83,7 @@ export function PracticeSessionPage({ buildYear }: { buildYear: number }) {
       .catch(() => setNotice('Could not analyze the waveform. Playback is still available.'))
     void (async () => {
       try {
-        const file =
-          suppliedAudio ?? (await readAudioFile(project.sourcePath, project.title + '.mp3'))
+        const file = suppliedAudio ?? (await readAudioFile(project.sourcePath))
         if (loadId !== sourceLoadIdRef.current) return
         transport.setSourceFile(file)
         void waveform
@@ -106,7 +100,7 @@ export function PracticeSessionPage({ buildYear }: { buildYear: number }) {
   }
   const loadProject = async (targetProjectId: string): Promise<ProjectRecord | null> => {
     try {
-      const project = await getProject(targetProjectId)
+      const project = await desktopApi().getProject(targetProjectId)
       if (!project) {
         setNotice('Could not find the project.')
         return null
@@ -120,7 +114,7 @@ export function PracticeSessionPage({ buildYear }: { buildYear: number }) {
   }
   const showProjectInfo = async (targetProjectId: string) => {
     try {
-      setProjectInfo(await getProject(targetProjectId))
+      setProjectInfo(await desktopApi().getProject(targetProjectId))
     } catch {
       setNotice('Could not open project information.')
     }
@@ -169,7 +163,8 @@ export function PracticeSessionPage({ buildYear }: { buildYear: number }) {
   useEffect(() => {
     if (!projectId || !sourcePath || !fileHash || isSample) return
     let cancelled = false
-    void inspectAudioFile(sourcePath)
+    void desktopApi()
+      .inspectAudioFile(sourcePath)
       .then((details) => {
         if (cancelled || details.hash === fileHash) return
         transport.stop()
@@ -191,12 +186,12 @@ export function PracticeSessionPage({ buildYear }: { buildYear: number }) {
 
   const selectAudioFile = async (isNewProject: boolean) => {
     try {
-      const path = await chooseAudioFile()
+      const path = await desktopApi().chooseAudioFile()
       if (!path) return
       setNotice('Checking audio file…')
-      const details = await inspectAudioFile(path)
-      const file = await readAudioFile(path, details.name)
-      const matching = await findProjectByHash(details.hash)
+      const details = await desktopApi().inspectAudioFile(path)
+      const file = await readAudioFile(path)
+      const matching = await desktopApi().findProjectByHash(details.hash)
       if (matching) {
         applyProject({ ...matching, sourcePath: path, isSample: false }, file)
         transport.playAfterLoadRef.current = true

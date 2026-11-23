@@ -1,12 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { LoopSettings, SavedLoopPreset } from '../../shared/project'
-import {
-  deleteLoopPreset,
-  listLoopPresets,
-  renameLoopPreset,
-  reorderLoopPresets,
-  saveLoopPreset,
-} from '../lib/desktop'
+import { desktopApi } from '../lib/desktop'
 
 export function useLoopPresets(projectId: string | null) {
   const [presets, setPresets] = useState<SavedLoopPreset[]>([])
@@ -19,7 +13,8 @@ export function useLoopPresets(projectId: string | null) {
       return
     }
     let cancelled = false
-    void listLoopPresets(projectId)
+    void desktopApi()
+      .listLoopPresets(projectId)
       .then((next) => {
         if (!cancelled) setPresets(next)
       })
@@ -33,7 +28,7 @@ export function useLoopPresets(projectId: string | null) {
 
   const save = async (name: string, loopSettings: LoopSettings, overwrite: boolean) => {
     if (!projectId) throw new Error('No project is open.')
-    const preset = await saveLoopPreset(
+    const preset = await desktopApi().saveLoopPreset(
       { id: crypto.randomUUID(), projectId, name, loopSettings },
       overwrite,
     )
@@ -47,14 +42,14 @@ export function useLoopPresets(projectId: string | null) {
 
   const remove = async (id: string) => {
     if (!projectId) throw new Error('No project is open.')
-    await deleteLoopPreset({ projectId, id })
+    await desktopApi().deleteLoopPreset({ projectId, id })
     if (currentProjectId.current !== projectId) return
     setPresets((current) => current.filter((item) => item.id !== id))
   }
 
   const rename = async (id: string, newName: string, overwrite: boolean) => {
     if (!projectId) throw new Error('No project is open.')
-    await renameLoopPreset({ projectId, id, newName, overwrite })
+    await desktopApi().renameLoopPreset({ projectId, id, newName, overwrite })
     if (currentProjectId.current !== projectId) return
     setPresets((current) =>
       current
@@ -65,7 +60,7 @@ export function useLoopPresets(projectId: string | null) {
 
   const reorder = async (ids: string[]) => {
     if (!projectId) throw new Error('No project is open.')
-    await reorderLoopPresets({ projectId, ids })
+    await desktopApi().reorderLoopPresets({ projectId, ids })
     if (currentProjectId.current !== projectId) return
     setPresets((current) =>
       ids.map((id) => current.find((item) => item.id === id)!).filter(Boolean),

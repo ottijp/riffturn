@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { addSampleProjects, deleteProject, listProjects, saveProject } from '../lib/desktop'
+import { desktopApi } from '../lib/desktop'
 import type { ProjectRecord, ProjectSummary } from '../../shared/project'
 
 type UseProjectsOptions = {
@@ -26,7 +26,7 @@ export function useProjects({ onInitialProject, onNotice }: UseProjectsOptions) 
   noticeRef.current = onNotice
 
   const refresh = async () => {
-    const next = await listProjects()
+    const next = await desktopApi().listProjects()
     setProjects(next)
     return next
   }
@@ -51,15 +51,17 @@ export function useProjects({ onInitialProject, onNotice }: UseProjectsOptions) 
       summaryOf(project),
       ...items.filter((item) => item.projectId !== project.projectId),
     ])
-    void saveProject(project).catch(() => noticeRef.current('Could not save settings.'))
+    void desktopApi()
+      .saveProject(project)
+      .catch(() => noticeRef.current('Could not save settings.'))
   }
   const addSamples = async () => {
-    const added = await addSampleProjects()
+    const added = await desktopApi().addSampleProjects()
     const next = await refresh()
     return { added, projects: next }
   }
   const remove = async (projectId: string) => {
-    await deleteProject(projectId)
+    await desktopApi().deleteProject(projectId)
     return refresh()
   }
   return { addSamples, loading, persist, projects, refresh, remove }

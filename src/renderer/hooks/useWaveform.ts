@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { loadWaveform, saveWaveform } from '../lib/desktop'
+import { desktopApi } from '../lib/desktop'
 
 async function createPeaks(file: File): Promise<number[]> {
   const context = new AudioContext()
@@ -30,12 +30,12 @@ export function useWaveform() {
   const [peaks, setPeaks] = useState<number[]>([])
 
   const load = async (fileHash: string) => {
-    const waveform = await loadWaveform(fileHash)
+    const waveform = await desktopApi().loadWaveform(fileHash)
     setPeaks(waveform?.peaks ?? [])
   }
 
   const analyze = async (file: File, fileHash: string) => {
-    const saved = await loadWaveform(fileHash)
+    const saved = await desktopApi().loadWaveform(fileHash)
     if (saved) {
       setPeaks(saved.peaks)
       return
@@ -43,7 +43,7 @@ export function useWaveform() {
     setPeaks([])
     const nextPeaks = await createPeaks(file)
     setPeaks(nextPeaks)
-    await saveWaveform({ fileHash, peaks: nextPeaks })
+    await desktopApi().saveWaveform({ fileHash, peaks: nextPeaks })
   }
 
   const clear = () => setPeaks([])
