@@ -128,7 +128,7 @@ export function LoadLoopPresetDialog({
                       type="submit"
                       disabled={busy}
                     >
-                      <Check aria-hidden="true" />
+                      <Check />
                     </IconButton>
                     <IconButton
                       aria-label="Cancel rename"
@@ -138,7 +138,7 @@ export function LoadLoopPresetDialog({
                         dispatch({ type: 'cancel' })
                       }}
                     >
-                      <X aria-hidden="true" />
+                      <X />
                     </IconButton>
                   </form>
                 ) : (
@@ -162,7 +162,7 @@ export function LoadLoopPresetDialog({
                         dispatch({ type: 'edit', id: preset.id, name: preset.name })
                       }}
                     >
-                      <Pencil aria-hidden="true" />
+                      <Pencil />
                     </IconButton>
                     <IconButton
                       aria-label={`Move ${preset.name} up`}
@@ -170,7 +170,7 @@ export function LoadLoopPresetDialog({
                       disabled={busy || editing !== null || index === 0}
                       onClick={() => void movePreset(index, -1)}
                     >
-                      <ArrowUp aria-hidden="true" />
+                      <ArrowUp />
                     </IconButton>
                     <IconButton
                       aria-label={`Move ${preset.name} down`}
@@ -178,7 +178,7 @@ export function LoadLoopPresetDialog({
                       disabled={busy || editing !== null || index === presets.length - 1}
                       onClick={() => void movePreset(index, 1)}
                     >
-                      <ArrowDown aria-hidden="true" />
+                      <ArrowDown />
                     </IconButton>
                     <IconButton
                       aria-label={`Delete ${preset.name}`}
@@ -187,7 +187,7 @@ export function LoadLoopPresetDialog({
                       variant="danger"
                       onClick={() => void deletePreset(preset)}
                     >
-                      <Trash2 aria-hidden="true" />
+                      <Trash2 />
                     </IconButton>
                   </>
                 )}

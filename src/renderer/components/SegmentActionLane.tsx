@@ -45,7 +45,7 @@ export function SegmentActionLane({
               onClick={() => onSetSingleSegmentLoop(segment)}
               variant="ghost"
             >
-              <Repeat2 aria-hidden="true" />
+              <Repeat2 />
             </IconButton>
           </div>
         )

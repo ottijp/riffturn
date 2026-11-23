@@ -50,15 +50,15 @@ export function ProjectDrawer({
             variant="ghost"
             onClick={onClose}
           >
-            <X aria-hidden="true" />
+            <X />
           </IconButton>
         </div>
         <Button className={styles.addAudioButton} fullWidth onClick={onAddAudio}>
-          <Plus aria-hidden="true" />
+          <Plus />
           Add audio
         </Button>
         <Button className={styles.addAudioButton} fullWidth onClick={onAddSamples}>
-          <Plus aria-hidden="true" />
+          <Plus />
           Add sample projects
         </Button>
         <div className={styles.projects}>
@@ -73,7 +73,7 @@ export function ProjectDrawer({
                 <span
                   className={`${styles.projectGlyph} ${project.isSample ? styles.sampleProjectGlyph : ''}`}
                 >
-                  <Music aria-hidden="true" />
+                  <Music />
                 </span>
                 <span>
                   <strong>{project.title}</strong>
@@ -90,7 +90,7 @@ export function ProjectDrawer({
                 variant="secondary"
                 onClick={() => onShowProjectInfo(project)}
               >
-                <Info aria-hidden="true" />
+                <Info />
               </IconButton>
               <IconButton
                 className={styles.deleteProjectButton}
@@ -99,7 +99,7 @@ export function ProjectDrawer({
                 variant="danger"
                 onClick={() => onRemoveProject(project)}
               >
-                <Trash2 aria-hidden="true" />
+                <Trash2 />
               </IconButton>
             </div>
           ))}

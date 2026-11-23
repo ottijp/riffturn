@@ -60,7 +60,7 @@ export function Dialog({
             variant="ghost"
             onClick={onClose}
           >
-            <X aria-hidden="true" />
+            <X />
           </IconButton>
         </div>
         {children}

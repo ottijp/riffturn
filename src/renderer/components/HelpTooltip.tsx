@@ -32,7 +32,7 @@ export function HelpTooltip({ children, label }: HelpTooltipProps) {
         variant="ghost"
         onClick={() => setIsOpen((value) => !value)}
       >
-        <Info aria-hidden="true" />
+        <Info />
       </IconButton>
       {isOpen && (
         <span className={styles.tooltip} role="tooltip">

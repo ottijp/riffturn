@@ -65,7 +65,7 @@ export function SegmentSettingsPanel({
             title="Add segment at playback position"
             onClick={onAdd}
           >
-            <Plus aria-hidden="true" />
+            <Plus />
           </IconButton>
         </div>
       </div>
@@ -117,7 +117,7 @@ export function SegmentSettingsPanel({
           variant="danger"
           onClick={onDelete}
         >
-          <Trash2 aria-hidden="true" />
+          <Trash2 />
         </IconButton>
       </div>
     </section>

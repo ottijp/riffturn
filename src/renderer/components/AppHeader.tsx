@@ -29,7 +29,7 @@ export function AppHeader({
           variant="ghost"
           onClick={onOpenProjectDrawer}
         >
-          <PanelLeftOpen aria-hidden="true" />
+          <PanelLeftOpen />
         </IconButton>
       </div>
       <div className={styles.titleActions}>
@@ -47,7 +47,7 @@ export function AppHeader({
           variant="secondary"
           onClick={onShowProjectInfo}
         >
-          <Info aria-hidden="true" />
+          <Info />
         </IconButton>
       </div>
     </header>

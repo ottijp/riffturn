@@ -53,21 +53,21 @@ export function EditableName({
             onMouseDown={(event) => event.preventDefault()}
             onClick={commit}
           >
-            <Check aria-hidden="true" />
+            <Check />
           </IconButton>
           <IconButton
             aria-label={`Cancel editing ${ariaLabel}`}
             onMouseDown={(event) => event.preventDefault()}
             onClick={cancel}
           >
-            <X aria-hidden="true" />
+            <X />
           </IconButton>
         </>
       ) : (
         <>
           <Heading id={headingId}>{value}</Heading>
           <IconButton aria-label={`Edit ${ariaLabel}`} onClick={begin}>
-            <Pencil aria-hidden="true" />
+            <Pencil />
           </IconButton>
         </>
       )}

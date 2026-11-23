@@ -52,7 +52,7 @@ export function PlaybackController({
           disabled={loopMode === 'none' || isLoading}
           onClick={onStartPractice}
         >
-          <RotateCcw aria-hidden="true" />
+          <RotateCcw />
         </IconButton>
       </div>
       <div className={styles.playback}>
@@ -62,7 +62,7 @@ export function PlaybackController({
           onClick={() => onMoveSegment(-1)}
           aria-label="Go to previous segment"
         >
-          <StepBack aria-hidden="true" />
+          <StepBack />
         </IconButton>
         <Button
           className={`${styles.iconButton} ${styles.seekButton}`}
@@ -90,7 +90,7 @@ export function PlaybackController({
           variant="primary"
           onClick={onTogglePlayback}
         >
-          {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
+          {playing ? <Pause /> : <Play />}
         </IconButton>
         <Button
           className={`${styles.iconButton} ${styles.seekButton}`}
@@ -107,7 +107,7 @@ export function PlaybackController({
           onClick={() => onMoveSegment(1)}
           aria-label="Go to next segment"
         >
-          <StepForward aria-hidden="true" />
+          <StepForward />
         </IconButton>
       </div>
       <div className={styles.right}>

@@ -208,7 +208,7 @@ export function PracticeSettingsPanel({
                   title="Set loop start to current position"
                   onClick={() => setTimeLoopBoundaryToCurrentTime('start')}
                 >
-                  <Crosshair aria-hidden="true" />
+                  <Crosshair />
                 </IconButton>
               </div>
             </div>
@@ -237,7 +237,7 @@ export function PracticeSettingsPanel({
                   title="Set loop end to current position"
                   onClick={() => setTimeLoopBoundaryToCurrentTime('end')}
                 >
-                  <Crosshair aria-hidden="true" />
+                  <Crosshair />
                 </IconButton>
               </div>
             </div>
