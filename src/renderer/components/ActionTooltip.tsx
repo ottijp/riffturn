@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import styles from './ActionTooltip.module.css'
+import { Tooltip } from './Tooltip'
 
-type TooltipState = { text: string; x: number; y: number; below: boolean }
+type TooltipState = { text: string; x: number; y: number }
 
 export function ActionTooltip() {
   const [tooltip, setTooltip] = useState<TooltipState | null>(null)
@@ -11,16 +12,6 @@ export function ActionTooltip() {
     let timer: number | undefined
     let target: HTMLElement | null = null
     let pointer: { x: number; y: number } | null = null
-
-    const position = (x: number, y: number) => {
-      const halfWidth = Math.min(144, (window.innerWidth - 16) / 2)
-      const below = y < 70
-      return {
-        x: Math.max(halfWidth + 8, Math.min(window.innerWidth - halfWidth - 8, x)),
-        y: below ? y + 16 : y - 12,
-        below,
-      }
-    }
 
     const hide = () => {
       window.clearTimeout(timer)
@@ -41,7 +32,8 @@ export function ActionTooltip() {
           const rect = element.getBoundingClientRect()
           setTooltip({
             text,
-            ...position(pointer?.x ?? rect.left + rect.width / 2, pointer?.y ?? rect.top),
+            x: pointer?.x ?? rect.left + rect.width / 2,
+            y: pointer?.y ?? rect.top,
           })
         },
         event instanceof MouseEvent ? 200 : 0,
@@ -56,9 +48,7 @@ export function ActionTooltip() {
     const move = (event: MouseEvent) => {
       if (!target || !(event.target instanceof Node) || !target.contains(event.target)) return
       pointer = { x: event.clientX, y: event.clientY }
-      setTooltip((current) =>
-        current ? { ...current, ...position(event.clientX, event.clientY) } : null,
-      )
+      setTooltip((current) => (current ? { ...current, x: event.clientX, y: event.clientY } : null))
     }
     const leave = (event: Event) => {
       if (!(event instanceof MouseEvent || event instanceof FocusEvent)) return
@@ -86,18 +76,20 @@ export function ActionTooltip() {
   }, [])
 
   if (!tooltip) return null
-  return createPortal(
-    <span
-      className={styles.tooltip}
-      role="tooltip"
-      style={{
-        left: tooltip.x,
-        top: tooltip.y,
-        transform: tooltip.below ? 'translate(-50%, 0)' : 'translate(-50%, -100%)',
-      }}
-    >
-      {tooltip.text}
-    </span>,
-    document.body,
+  return (
+    <>
+      {createPortal(
+        <span
+          className={styles.anchor}
+          style={
+            { '--anchor-x': `${tooltip.x}px`, '--anchor-y': `${tooltip.y}px` } as CSSProperties
+          }
+        />,
+        document.body,
+      )}
+      <Tooltip anchorName="--action-tooltip-anchor" placement="above">
+        {tooltip.text}
+      </Tooltip>
+    </>
   )
 }

@@ -6,11 +6,8 @@ html,
 body {
   min-height: 100%;
   margin: 0;
-}
-body {
   font-family: var(--font-sans);
   color: var(--color-text);
-  background: var(--color-canvas);
 }
 button,
 input {
@@ -35,15 +32,15 @@ h2 {
 }
 input {
   padding: var(--space-sm);
+  background: var(--color-background);
   border: var(--border-width-thin) solid var(--color-line);
   border-radius: var(--radius-sm);
-  background: var(--color-background);
 }
 
 .eyebrow {
+  margin-block: var(--space-xs);
   font-size: var(--text-xs);
   font-weight: var(--font-weight-display);
-  margin-block: var(--space-xs);
   color: var(--color-muted);
 }
 

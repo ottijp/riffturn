@@ -1,43 +1,45 @@
 import { Info } from 'lucide-react'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import styles from './HelpTooltip.module.css'
+import { Tooltip } from './Tooltip'
 import { IconButton } from './Button'
 
 type HelpTooltipProps = {
   children: ReactNode
   label: string
+  isOpen: boolean
+  onOpenChange: (open: boolean) => void
 }
 
-export function HelpTooltip({ children, label }: HelpTooltipProps) {
+export function HelpTooltip({ children, label, isOpen, onOpenChange }: HelpTooltipProps) {
   const rootRef = useRef<HTMLSpanElement>(null)
-  const [isOpen, setIsOpen] = useState(false)
 
   useEffect(() => {
     if (!isOpen) return
     const close = (event: PointerEvent) => {
       if (!(event.target instanceof Node) || !rootRef.current?.contains(event.target))
-        setIsOpen(false)
+        onOpenChange(false)
     }
     window.addEventListener('pointerdown', close)
     return () => window.removeEventListener('pointerdown', close)
-  }, [isOpen])
+  }, [isOpen, onOpenChange])
 
   return (
-    <span ref={rootRef} className={styles.root}>
+    <span ref={rootRef} className={`${styles.root} ${isOpen ? styles.anchor : ''}`}>
       <IconButton
         aria-label={label}
         aria-expanded={isOpen}
         active={isOpen}
         size="sm"
         variant="ghost"
-        onClick={() => setIsOpen((value) => !value)}
+        onClick={() => onOpenChange(!isOpen)}
       >
         <Info />
       </IconButton>
       {isOpen && (
-        <span className={styles.tooltip} role="tooltip">
+        <Tooltip anchorName="--help-tooltip-anchor" placement="below">
           {children}
-        </span>
+        </Tooltip>
       )}
     </span>
   )

@@ -60,6 +60,7 @@ export function PracticeSettingsPanel({
   const [timeLoopEndDraft, setTimeLoopEndDraft] = useState(loopRange[1].toFixed(2))
   const [savePresetDialogOpen, setSavePresetDialogOpen] = useState(false)
   const [loadPresetDialogOpen, setLoadPresetDialogOpen] = useState(false)
+  const [openHelp, setOpenHelp] = useState<'delay' | 'preroll' | 'postroll' | null>(null)
   const loopStartIndex = Math.max(
     0,
     segments.findIndex((segment) => loopRange[0] >= segment.start && loopRange[0] < segment.end),
@@ -250,7 +251,11 @@ export function PracticeSettingsPanel({
             <span>
               <span className={styles.settingLabel}>
                 Start delay{' '}
-                <HelpTooltip label="About start delay">
+                <HelpTooltip
+                  label="About start delay"
+                  isOpen={openHelp === 'delay'}
+                  onOpenChange={(open) => setOpenHelp(open ? 'delay' : null)}
+                >
                   Wait for the specified number of seconds before playback starts.
                 </HelpTooltip>
               </span>
@@ -269,7 +274,11 @@ export function PracticeSettingsPanel({
             <span>
               <span className={styles.settingLabel}>
                 Preroll{' '}
-                <HelpTooltip label="About preroll">
+                <HelpTooltip
+                  label="About preroll"
+                  isOpen={openHelp === 'preroll'}
+                  onOpenChange={(open) => setOpenHelp(open ? 'preroll' : null)}
+                >
                   Play from before the start of the loop range to hear the lead-in.
                 </HelpTooltip>
               </span>
@@ -288,7 +297,11 @@ export function PracticeSettingsPanel({
             <span>
               <span className={styles.settingLabel}>
                 Postroll{' '}
-                <HelpTooltip label="About postroll">
+                <HelpTooltip
+                  label="About postroll"
+                  isOpen={openHelp === 'postroll'}
+                  onOpenChange={(open) => setOpenHelp(open ? 'postroll' : null)}
+                >
                   Continue playing for the specified number of seconds after the loop range before
                   repeating.
                 </HelpTooltip>
