@@ -13,11 +13,11 @@ export function AudioReloadPrompt({ isOpen, onClose, onSelectAudio }: AudioReloa
 
   return (
     <Dialog
+      closeOnBackdrop
       closeLabel="Close audio reload prompt"
       eyebrow="AUDIO FILE REQUIRED"
       onClose={onClose}
       title="Relink your audio file"
-      titleId="audio-reload-title"
     >
       <p className={styles.description}>
         The saved audio file could not be found or opened. Select the file if it has been moved.

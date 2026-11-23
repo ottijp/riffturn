@@ -24,12 +24,12 @@ export function ProjectInfoDialog({ onClose, onSaveDescription, project }: Proje
 
   return (
     <Dialog
+      closeOnBackdrop
       closeLabel="Close project information"
       eyebrow="PROJECT INFORMATION"
       onClose={onClose}
       size="wide"
       title={project.title}
-      titleId="project-information-title"
     >
       <div className={styles.description}>
         <label htmlFor="project-description">DESCRIPTION</label>

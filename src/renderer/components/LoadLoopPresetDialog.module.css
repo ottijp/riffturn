@@ -39,21 +39,3 @@
 .error {
   color: var(--color-danger);
 }
-
-.renameForm {
-  display: flex;
-  flex: 1;
-  gap: var(--space-xs);
-  min-width: 0;
-}
-
-.renameForm input {
-  flex: 1;
-  min-width: 0;
-  padding: var(--space-sm);
-  font: inherit;
-  color: var(--color-text);
-  background: var(--color-panel-raised);
-  border: var(--border-width-thin) solid var(--color-line);
-  border-radius: var(--radius-sm);
-}

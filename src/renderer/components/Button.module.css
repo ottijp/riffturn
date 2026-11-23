@@ -114,6 +114,7 @@
 }
 
 .iconOnly {
+  flex: 0 0 auto;
   width: var(--control-size-md);
   min-width: var(--control-size-md);
   height: var(--control-size-md);
@@ -159,7 +160,7 @@
   position: fixed;
   inset: 0;
   padding: 0;
-  background: var(--color-overlay-modal);
+  background: var(--color-overlay);
   border: 0;
   border-radius: 0;
 }

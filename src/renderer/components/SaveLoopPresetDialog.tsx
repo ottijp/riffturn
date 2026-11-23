@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import { Dialog } from './Dialog'
 import styles from './SaveLoopPresetDialog.module.css'
 import { Button } from './Button'
@@ -17,6 +17,7 @@ export function SaveLoopPresetDialog({
   const [name, setName] = useState('')
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
+  const inputRef = useRef<HTMLInputElement>(null)
 
   const submit = async (event: FormEvent) => {
     event.preventDefault()
@@ -40,17 +41,18 @@ export function SaveLoopPresetDialog({
 
   return (
     <Dialog
+      closeOnBackdrop
       closeLabel="Close loop settings dialog"
       eyebrow="LOOP SETTINGS"
       title="Save loop setting"
-      titleId="loop-preset-title"
+      initialFocusRef={inputRef}
       onClose={onClose}
     >
       <form className={styles.form} onSubmit={(event) => void submit(event)}>
         <label>
           Name
           <input
-            autoFocus
+            ref={inputRef}
             maxLength={100}
             value={name}
             onChange={(event) => setName(event.target.value)}

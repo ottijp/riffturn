@@ -1,7 +1,8 @@
 :root {
-  --color-canvas: #10151a;
+  --color-canvas: hsl(0 0 10);
   --color-panel: #161d23;
   --color-panel-raised: #1c252c;
+  --color-background: #161d23;
   --color-line: #2c3841;
   --color-text: #edf3f5;
   --color-muted: #95a5ad;
@@ -15,8 +16,7 @@
   --color-wave: #34434d;
   --color-segment: #95cbe0;
   --color-canvas-glow: #202c30;
-  --color-overlay: rgb(10 15 19 / 48%);
-  --color-overlay-modal: rgb(0 0 0 / 42%);
+  --color-overlay: rgb(0 0 0 / 50%);
   --color-grid-line: rgb(255 255 255 / 5%);
   --color-segment-fill: rgb(149 203 224 / 18%);
   --color-segment-hover: rgb(149 203 224 / 30%);
@@ -56,6 +56,6 @@
   --text-xl: 1.8rem;
   --text-2xl: 2.6rem;
   --offset-enter: 0.25rem;
-  --shadow-panel: 0 1.25rem 3.75rem rgb(0 0 0 / 20%);
+  --elevation-1: 0 0 var(--space-xl) hsl(from var(--color-text) h s calc(l * 0.2));
   --transition-fast: 140ms ease;
 }

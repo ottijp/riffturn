@@ -1,7 +1,8 @@
-import { Plus, Trash2 } from 'lucide-react'
+import { Pencil, Plus, Trash2 } from 'lucide-react'
+import { useState } from 'react'
 import type { StoredSegment } from '../../shared/project'
 import { formatDuration, formatGainDb } from '../lib/format'
-import { EditableName } from './EditableName'
+import { RenameDialog } from './RenameDialog'
 import styles from './SegmentSettingsPanel.module.css'
 import { IconButton } from './Button'
 
@@ -28,6 +29,7 @@ export function SegmentSettingsPanel({
   playbackSpeedSteps,
   segment,
 }: SegmentSettingsPanelProps) {
+  const [renaming, setRenaming] = useState(false)
   const speedIndex = playbackSpeedSteps.reduce(
     (closestIndex, candidate, index) =>
       Math.abs(candidate - segment.speed) <
@@ -69,14 +71,21 @@ export function SegmentSettingsPanel({
           </IconButton>
         </div>
       </div>
-      <EditableName
-        key={segment.id}
-        ariaLabel="Segment name"
-        className={styles.title}
-        heading="h2"
-        value={segment.label}
-        onCommit={onNameChange}
-      />
+      <div className={styles.title}>
+        <h2>{segment.label}</h2>
+        <IconButton aria-label="Edit Segment name" onClick={() => setRenaming(true)}>
+          <Pencil />
+        </IconButton>
+      </div>
+      {renaming && (
+        <RenameDialog
+          key={segment.id}
+          label="Segment name"
+          value={segment.label}
+          onClose={() => setRenaming(false)}
+          onSave={onNameChange}
+        />
+      )}
       <div className={styles.range}>
         <span>{formatDuration(segment.start)}</span>
         <span>—</span>

@@ -1,70 +1,96 @@
 import { X } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { useId, useLayoutEffect, useRef, type ReactNode, type RefObject } from 'react'
 import { classNames } from '../lib/class-names'
 import styles from './Dialog.module.css'
-import { BackdropButton, IconButton } from './Button'
+import { Button, IconButton, type ButtonProps } from './Button'
 
-type DialogBaseProps = {
+type DialogProps = {
   children: ReactNode
   closeLabel: string
+  closeOnBackdrop?: boolean
   onClose: () => void
   size?: 'narrow' | 'standard' | 'wide'
-  titleId: string
+  title: ReactNode
+  initialFocusRef?: RefObject<HTMLElement | null>
 }
 
-type DialogProps =
-  | (DialogBaseProps & {
-      eyebrow?: string
-      header?: never
-      title: ReactNode
-    })
-  | (DialogBaseProps & {
-      eyebrow?: never
-      header: ReactNode
-      title?: never
-    })
+export function DialogActionsButton(props: ButtonProps) {
+  return <Button {...props} />
+}
+
+export function DialogActions({ children }: { children: ReactNode }) {
+  return <div className={styles.actions}>{children}</div>
+}
 
 export function Dialog({
   children,
   closeLabel,
-  eyebrow,
-  header,
+  closeOnBackdrop = false,
   onClose,
   size = 'standard',
   title,
-  titleId,
+  initialFocusRef,
 }: DialogProps) {
+  const titleId = useId()
+  const dialogRef = useRef<HTMLDialogElement>(null)
+  const pointerStartedOnBackdrop = useRef(false)
+
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current
+    if (!dialog) return
+    dialog.showModal()
+    initialFocusRef?.current?.focus()
+    return () => dialog.close()
+  }, [initialFocusRef])
+
+  const isBackdrop = (
+    event: React.MouseEvent<HTMLDialogElement> | React.PointerEvent<HTMLDialogElement>,
+  ) => {
+    const rect = event.currentTarget.getBoundingClientRect()
+    return (
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom
+    )
+  }
+
   return (
-    <>
-      <BackdropButton className={styles.backdrop} aria-label={closeLabel} onClick={onClose} />
-      <section
-        className={classNames(
-          styles.dialog,
-          size === 'wide' && styles.wide,
-          size === 'narrow' && styles.narrow,
-        )}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-      >
-        <div className={styles.heading}>
-          {header ?? (
-            <div>
-              {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
-              <h2 id={titleId}>{title}</h2>
-            </div>
-          )}
-          <IconButton
-            className={styles.closeButton}
-            aria-label={closeLabel}
-            variant="ghost"
-            onClick={onClose}
-          >
-            <X />
-          </IconButton>
+    <dialog
+      ref={dialogRef}
+      onCancel={(event) => {
+        event.preventDefault()
+        onClose()
+      }}
+      onPointerDown={(event) => {
+        // memorize if mouse down point is backdrop
+        pointerStartedOnBackdrop.current = isBackdrop(event)
+      }}
+      onClick={(event) => {
+        // close if both start and end point is backdrop
+        if (closeOnBackdrop && pointerStartedOnBackdrop.current && isBackdrop(event)) onClose()
+        pointerStartedOnBackdrop.current = false
+      }}
+      className={classNames(
+        styles.dialog,
+        size === 'wide' && styles.wide,
+        size === 'narrow' && styles.narrow,
+      )}
+      aria-labelledby={titleId}
+    >
+      <div className={styles.heading}>
+        <div>
+          <h2 id={titleId}>{title}</h2>
         </div>
-        {children}
-      </section>
-    </>
+        <IconButton
+          aria-label={closeLabel}
+          variant="ghost"
+          onClick={onClose}
+        >
+          <X />
+        </IconButton>
+      </div>
+      {children}
+    </dialog>
   )
 }

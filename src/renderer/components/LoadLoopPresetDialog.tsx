@@ -1,8 +1,9 @@
-import { ArrowDown, ArrowUp, Check, Pencil, Trash2, X } from 'lucide-react'
-import { useReducer, useRef, type FormEvent } from 'react'
+import { ArrowDown, ArrowUp, Pencil, Trash2 } from 'lucide-react'
+import { useReducer, useRef, useState } from 'react'
 import type { SavedLoopPreset } from '../../shared/project'
 import { Button, IconButton } from './Button'
 import { Dialog } from './Dialog'
+import { RenameDialog } from './RenameDialog'
 import styles from './LoadLoopPresetDialog.module.css'
 import { initialLoopPresetDialogState, loopPresetDialogReducer } from './loopPresetDialogState'
 
@@ -26,14 +27,7 @@ export function LoadLoopPresetDialog({
   const [state, dispatch] = useReducer(loopPresetDialogReducer, initialLoopPresetDialogState)
   const operationInFlight = useRef(false)
   const busy = state.status === 'running'
-  const editing =
-    state.status === 'running'
-      ? state.previous.status === 'editing'
-        ? state.previous.editing
-        : null
-      : state.status === 'editing'
-        ? state.editing
-        : null
+  const [editing, setEditing] = useState<SavedLoopPreset | null>(null)
   const error = state.status === 'running' ? null : state.error
 
   const runOperation = async (operation: () => Promise<void>, errorMessage: string) => {
@@ -55,30 +49,12 @@ export function LoadLoopPresetDialog({
     await runOperation(() => onDelete(preset.id), 'Could not delete this loop setting.')
   }
 
-  const renamePreset = async (event: FormEvent) => {
-    event.preventDefault()
-    if (state.status !== 'editing' || operationInFlight.current) return
-    const { id, draft } = state.editing
-    const newName = draft.trim()
-    if (!newName) {
-      dispatch({ type: 'invalid', message: 'Enter a name for this loop setting.' })
-      return
-    }
-    const editedPreset = presets.find((preset) => preset.id === id)
-    if (!editedPreset) {
-      dispatch({ type: 'invalid', message: 'Could not find this loop setting.' })
-      return
-    }
-    if (newName === editedPreset.name) {
-      dispatch({ type: 'cancel' })
-      return
-    }
+  const renamePreset = async (newName: string) => {
+    if (!editing) return false
+    if (newName === editing.name) return
     const overwrite = presets.some((preset) => preset.name === newName)
-    if (overwrite && !window.confirm(`Replace “${newName}”?`)) return
-    await runOperation(
-      () => onRename(id, newName, overwrite),
-      'Could not rename this loop setting.',
-    )
+    if (overwrite && !window.confirm(`Replace “${newName}”?`)) return false
+    await onRename(editing.id, newName, overwrite)
   }
 
   const movePreset = async (index: number, offset: -1 | 1) => {
@@ -90,117 +66,86 @@ export function LoadLoopPresetDialog({
   }
 
   return (
-    <Dialog
-      closeLabel="Close loop settings dialog"
-      eyebrow="LOOP SETTINGS"
-      title="Load loop setting"
-      titleId="load-loop-preset-title"
-      onClose={onClose}
-    >
-      <div className={styles.content}>
-        {presets.length === 0 ? (
-          <p className={styles.empty}>No saved loop settings.</p>
-        ) : (
-          <ul className={styles.list}>
-            {presets.map((preset, index) => (
-              <li key={preset.id} className={styles.row}>
-                {editing?.id === preset.id ? (
-                  <form
-                    className={styles.renameForm}
-                    onSubmit={(event) => void renamePreset(event)}
+    <>
+      <Dialog
+        closeOnBackdrop
+        closeLabel="Close loop settings dialog"
+        eyebrow="LOOP SETTINGS"
+        title="Load loop setting"
+        onClose={onClose}
+      >
+        <div className={styles.content}>
+          {presets.length === 0 ? (
+            <p className={styles.empty}>No saved loop settings.</p>
+          ) : (
+            <ul className={styles.list}>
+              {presets.map((preset, index) => (
+                <li key={preset.id} className={styles.row}>
+                  <Button
+                    className={styles.loadButton}
+                    variant="ghost"
+                    disabled={busy}
+                    onClick={() => {
+                      onLoad(preset)
+                      onClose()
+                    }}
                   >
-                    <input
-                      aria-label={`Rename ${preset.name}`}
-                      autoFocus
-                      disabled={busy}
-                      maxLength={100}
-                      value={editing.draft}
-                      onChange={(event) => dispatch({ type: 'change', draft: event.target.value })}
-                      onKeyDown={(event) => {
-                        if (event.key === 'Escape' && !event.nativeEvent.isComposing) {
-                          dispatch({ type: 'cancel' })
-                        }
-                      }}
-                    />
-                    <IconButton
-                      aria-label="Save name"
-                      title="Save name"
-                      type="submit"
-                      disabled={busy}
-                    >
-                      <Check />
-                    </IconButton>
-                    <IconButton
-                      aria-label="Cancel rename"
-                      title="Cancel rename"
-                      disabled={busy}
-                      onClick={() => {
-                        dispatch({ type: 'cancel' })
-                      }}
-                    >
-                      <X />
-                    </IconButton>
-                  </form>
-                ) : (
-                  <>
-                    <Button
-                      className={styles.loadButton}
-                      variant="ghost"
-                      disabled={busy || editing !== null}
-                      onClick={() => {
-                        onLoad(preset)
-                        onClose()
-                      }}
-                    >
-                      {preset.name}
-                    </Button>
-                    <IconButton
-                      aria-label={`Rename ${preset.name}`}
-                      title={`Rename ${preset.name}`}
-                      disabled={busy || editing !== null}
-                      onClick={() => {
-                        dispatch({ type: 'edit', id: preset.id, name: preset.name })
-                      }}
-                    >
-                      <Pencil />
-                    </IconButton>
-                    <IconButton
-                      aria-label={`Move ${preset.name} up`}
-                      title={`Move ${preset.name} up`}
-                      disabled={busy || editing !== null || index === 0}
-                      onClick={() => void movePreset(index, -1)}
-                    >
-                      <ArrowUp />
-                    </IconButton>
-                    <IconButton
-                      aria-label={`Move ${preset.name} down`}
-                      title={`Move ${preset.name} down`}
-                      disabled={busy || editing !== null || index === presets.length - 1}
-                      onClick={() => void movePreset(index, 1)}
-                    >
-                      <ArrowDown />
-                    </IconButton>
-                    <IconButton
-                      aria-label={`Delete ${preset.name}`}
-                      title={`Delete ${preset.name}`}
-                      disabled={busy || editing !== null}
-                      variant="danger"
-                      onClick={() => void deletePreset(preset)}
-                    >
-                      <Trash2 />
-                    </IconButton>
-                  </>
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
-        {error && (
-          <p className={styles.error} role="alert">
-            {error}
-          </p>
-        )}
-      </div>
-    </Dialog>
+                    {preset.name}
+                  </Button>
+                  <IconButton
+                    aria-label={`Rename ${preset.name}`}
+                    title={`Rename ${preset.name}`}
+                    disabled={busy}
+                    onClick={() => setEditing(preset)}
+                  >
+                    <Pencil />
+                  </IconButton>
+                  <IconButton
+                    aria-label={`Move ${preset.name} up`}
+                    title={`Move ${preset.name} up`}
+                    disabled={busy || index === 0}
+                    onClick={() => void movePreset(index, -1)}
+                  >
+                    <ArrowUp />
+                  </IconButton>
+                  <IconButton
+                    aria-label={`Move ${preset.name} down`}
+                    title={`Move ${preset.name} down`}
+                    disabled={busy || index === presets.length - 1}
+                    onClick={() => void movePreset(index, 1)}
+                  >
+                    <ArrowDown />
+                  </IconButton>
+                  <IconButton
+                    aria-label={`Delete ${preset.name}`}
+                    title={`Delete ${preset.name}`}
+                    disabled={busy}
+                    variant="danger"
+                    onClick={() => void deletePreset(preset)}
+                  >
+                    <Trash2 />
+                  </IconButton>
+                </li>
+              ))}
+            </ul>
+          )}
+          {error && (
+            <p className={styles.error} role="alert">
+              {error}
+            </p>
+          )}
+        </div>
+      </Dialog>
+      {editing && (
+        <RenameDialog
+          label="Loop setting name"
+          value={editing.name}
+          maxLength={100}
+          errorMessage="Could not rename this loop setting."
+          onClose={() => setEditing(null)}
+          onSave={renamePreset}
+        />
+      )}
+    </>
   )
 }
