@@ -1,10 +1,11 @@
 .transport {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  gap: var(--space-lg);
+  gap: var(--space-md);
   align-items: center;
   margin-top: var(--space-2xl);
 }
+
 .left,
 .playback,
 .right {
@@ -12,33 +13,31 @@
   gap: var(--space-md);
   align-items: center;
 }
+
 .left,
 .right {
   justify-content: end;
 }
+
 .iconButton {
   border-radius: var(--radius-pill);
 }
 
-.playButton {
-  width: var(--control-size-2xl);
-  min-width: var(--control-size-2xl);
-  height: var(--control-size-2xl);
-  min-height: var(--control-size-2xl);
-  border-radius: var(--radius-pill);
-}
 .now {
-  margin-left: var(--space-md);
   font-variant-numeric: tabular-nums;
   user-select: none;
 }
+
 .currentTime {
+  font-size: var(--text-lg);
   font-weight: var(--font-weight-strong);
 }
+
 .duration {
   font-size: var(--text-sm);
   color: var(--color-text-shift);
 }
+
 .masterVolume {
   display: grid;
   gap: var(--space-xs);
@@ -46,19 +45,19 @@
   padding-left: var(--space-md);
   font-size: var(--text-xs);
   color: var(--color-text-shift);
-  letter-spacing: 0.08em;
   border-left: var(--border-width-thin) solid var(--color-line);
 }
+
 .masterVolume span {
   display: flex;
   justify-content: space-between;
   user-select: none;
 }
+
 .masterVolume output {
   color: var(--color-text);
-  letter-spacing: normal;
 }
+
 .masterVolume input {
-  width: 100%;
   accent-color: var(--color-accent);
 }

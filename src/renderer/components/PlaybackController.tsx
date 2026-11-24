@@ -46,7 +46,7 @@ export function PlaybackController({
       <div className={styles.left}>
         <IconButton
           aria-label="Play from the start of the loop range"
-          title={loopMode === 'none' ? 'Set a loop range' : 'Practice from loop start'}
+          title={loopMode === 'none' ? 'Set a loop range' : 'Pray from loop start'}
           className={styles.iconButton}
           size="xl"
           disabled={loopMode === 'none' || isLoading}
@@ -83,7 +83,7 @@ export function PlaybackController({
                   : 'Play'
           }
           aria-busy={isLoading}
-          className={styles.playButton}
+          className={styles.iconButton}
           disabled={isLoading}
           loading={isLoading}
           size="xl"
@@ -113,7 +113,7 @@ export function PlaybackController({
       <div className={styles.right}>
         <div className={styles.now}>
           <span className={styles.currentTime}>{formatTime(currentTime)}</span>
-          <span className={styles.duration}>/ {formatTime(duration)}</span>
+          <span className={styles.duration}> / {formatTime(duration)}</span>
         </div>
         <label className={styles.masterVolume}>
           <span>
