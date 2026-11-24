@@ -36,6 +36,7 @@
   display: flex;
   gap: var(--space-md);
   justify-content: end;
+  margin-block-start: var(--space-md);
 }
 
 @media (max-width: compact) {

@@ -1,7 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react'
-import { Dialog } from './Dialog'
+import { Dialog, DialogActions, DialogActionsButton } from './Dialog'
 import styles from './SaveLoopPresetDialog.module.css'
-import { Button } from './Button'
 
 type SaveLoopPresetDialogProps = {
   onClose: () => void
@@ -43,12 +42,11 @@ export function SaveLoopPresetDialog({
     <Dialog
       closeOnBackdrop
       closeLabel="Close loop settings dialog"
-      eyebrow="LOOP SETTINGS"
       title="Save loop setting"
       initialFocusRef={inputRef}
       onClose={onClose}
     >
-      <form className={styles.form} onSubmit={(event) => void submit(event)}>
+      <form onSubmit={(event) => void submit(event)}>
         <label>
           Name
           <input
@@ -59,14 +57,14 @@ export function SaveLoopPresetDialog({
           />
         </label>
         {error && <p className={styles.error}>{error}</p>}
-        <div className={styles.actions}>
-          <Button variant="secondary" onClick={onClose}>
+        <DialogActions>
+          <DialogActionsButton variant="secondary" onClick={onClose}>
             Cancel
-          </Button>
-          <Button disabled={saving} loading={saving} type="submit" variant="primary">
+          </DialogActionsButton>
+          <DialogActionsButton  disabled={saving} loading={saving} type="submit" variant="primary">
             {saving ? 'Saving…' : 'Save'}
-          </Button>
-        </div>
+          </DialogActionsButton>
+        </DialogActions>
       </form>
     </Dialog>
   )
