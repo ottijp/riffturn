@@ -24,7 +24,7 @@ export function LoopModeSelector({
           className={mode === value ? styles.selected : undefined}
           aria-pressed={mode === value}
           size="sm"
-          variant="ghost"
+          variant={mode === value ? "primary" : "ghost"}
           onClick={() => onChange(value)}
         >
           {label}

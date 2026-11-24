@@ -6,18 +6,5 @@
   border-radius: var(--radius-pill);
 }
 .controls button {
-  padding: var(--space-xs) var(--space-sm);
-  font-size: var(--text-xs);
-  color: var(--color-text-shift);
-  user-select: none;
-  background: transparent;
-  border: 0;
   border-radius: var(--radius-pill);
-}
-.controls button:hover {
-  color: var(--color-text);
-}
-.controls button.selected {
-  color: var(--color-base);
-  background: var(--color-accent);
 }
