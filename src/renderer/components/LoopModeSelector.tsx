@@ -20,7 +20,6 @@ export function LoopModeSelector({
       ).map(([value, label]) => (
         <Button
           key={value}
-          active={mode === value}
           className={mode === value ? styles.selected : undefined}
           aria-pressed={mode === value}
           size="sm"
