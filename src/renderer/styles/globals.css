@@ -10,11 +10,15 @@ body {
   color: var(--color-text);
 }
 button,
-input {
+input,
+textarea,
+select {
   font: inherit;
 }
-button {
-  cursor: pointer;
+input,
+textarea,
+select {
+  background: var(--color-base);
 }
 h1,
 h2,
@@ -32,7 +36,7 @@ h2 {
 }
 input {
   padding: var(--space-sm);
-  background: var(--color-background);
+  background: var(--color-base);
   border: var(--border-width-thin) solid var(--color-line);
   border-radius: var(--radius-sm);
 }
@@ -41,7 +45,7 @@ input {
   margin-block: var(--space-xs);
   font-size: var(--text-xs);
   font-weight: var(--font-weight-display);
-  color: var(--color-muted);
+  color: var(--color-text-dark-subtle);
 }
 
 .form-error {

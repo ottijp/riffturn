@@ -4,7 +4,7 @@
   margin: 0;
   font-size: var(--text-xs);
   font-weight: var(--font-weight-display);
-  color: var(--color-muted);
+  color: var(--color-text-shift);
   letter-spacing: 0.12em;
 }
 
@@ -23,11 +23,9 @@
 .description textarea {
   min-height: 6rem;
   padding: var(--space-sm);
-  font: inherit;
   line-height: 1.5;
   color: var(--color-text);
   resize: vertical;
-  background: var(--color-panel-raised);
   border: var(--border-width-thin) solid var(--color-line);
   border-radius: var(--radius-sm);
 }
@@ -67,7 +65,6 @@
   line-height: 1.6;
   color: var(--color-text);
   overflow-wrap: anywhere;
-  background: var(--color-panel-raised);
   border: var(--border-width-thin) solid var(--color-line);
   border-radius: var(--radius-sm);
 }

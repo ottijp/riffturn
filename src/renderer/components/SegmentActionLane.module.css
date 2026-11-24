@@ -23,7 +23,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   font-size: 0.625rem;
-  color: var(--color-muted);
+  color: var(--color-text-shift);
   text-align: center;
   white-space: nowrap;
   user-select: none;

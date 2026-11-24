@@ -8,15 +8,13 @@
   display: grid;
   gap: var(--space-xs);
   font-size: var(--text-sm);
-  color: var(--color-muted);
+  color: var(--color-text-shift);
 }
 
 .form input {
   width: 100%;
   padding: var(--space-sm);
-  font: inherit;
   color: var(--color-text);
-  background: var(--color-panel-raised);
   border: var(--border-width-thin) solid var(--color-line);
   border-radius: var(--radius-sm);
 }

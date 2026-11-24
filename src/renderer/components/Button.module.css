@@ -3,7 +3,6 @@
   gap: var(--space-xs);
   align-items: center;
   justify-content: center;
-  font: inherit;
   cursor: pointer;
   user-select: none;
   border: var(--border-width-thin) solid transparent;
@@ -16,18 +15,12 @@
     transform var(--transition-fast);
 }
 
-.root:focus-visible {
-  outline: 0;
-  box-shadow:
-    0 0 0 var(--border-width-thick) var(--color-panel),
-    0 0 0 calc(var(--border-width-thick) + var(--border-width-thin)) var(--color-accent);
-}
-
 .root:disabled {
   cursor: not-allowed;
   opacity: 0.5;
 }
 
+/* click down effect */
 .root:not(:disabled):active {
   transform: translateY(1px);
 }
@@ -62,20 +55,20 @@
 }
 
 .primary {
-  color: var(--color-canvas);
+  color: var(--color-base);
   background: var(--color-accent);
   border-color: var(--color-accent);
 }
 
 .primary:not(:disabled):hover,
 .primary.active {
-  background: var(--color-accent-deep);
-  border-color: var(--color-accent-deep);
+  background: var(--color-accent-shift);
+  border-color: var(--color-accent-shift);
 }
 
 .secondary {
   color: var(--color-text);
-  background: var(--color-panel-raised);
+  background: var(--color-base);
   border-color: var(--color-line);
 }
 
@@ -86,31 +79,25 @@
 }
 
 .ghost {
-  color: var(--color-muted);
+  color: var(--color-text-shift);
   background: transparent;
 }
 
 .ghost:not(:disabled):hover,
 .ghost.active {
   color: var(--color-text);
-  background: var(--color-panel-raised);
+  background: var(--color-base-shift-subtle);
 }
 
 .danger {
   color: var(--color-danger);
-  background: transparent;
+  background: var(--color-base);
   border-color: var(--color-danger);
 }
 
 .danger:not(:disabled):hover {
-  color: var(--color-canvas);
+  color: var(--color-base);
   background: var(--color-danger);
-}
-
-.active {
-  color: var(--color-canvas);
-  background: var(--color-accent);
-  border-color: var(--color-accent);
 }
 
 .iconOnly {
@@ -148,12 +135,18 @@
 }
 
 .loadingIndicator {
-  width: var(--text-lg);
-  height: var(--text-lg);
+  position: absolute;
+  width: 1rem;
+  height: 1rem;
   border: var(--border-width-normal) solid currentcolor;
   border-right-color: transparent;
   border-radius: var(--radius-pill);
+  filter: blur(0);
   animation: spin 0.7s linear infinite;
+}
+
+.root:has(.loadingIndicator) .content {
+  filter: contrast(10%) blur(1px);
 }
 
 .backdrop {
@@ -163,10 +156,6 @@
   background: var(--color-overlay);
   border: 0;
   border-radius: 0;
-}
-
-.backdrop:focus-visible {
-  box-shadow: inset 0 0 0 var(--border-width-thick) var(--color-accent);
 }
 
 @keyframes spin {

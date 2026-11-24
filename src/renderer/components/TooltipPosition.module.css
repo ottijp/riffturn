@@ -15,7 +15,7 @@
   position-try-fallbacks: flip-block;
   font-size: var(--text-xs);
   pointer-events: none;
-  background: var(--color-background);
+  background: var(--color-base);
   border: var(--border-width-thin) solid var(--color-line);
   border-radius: var(--radius-sm);
   box-shadow: var(--elevation-1);

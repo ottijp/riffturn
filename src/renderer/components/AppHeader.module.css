@@ -33,58 +33,6 @@
 .projectButton {
   display: grid;
   place-items: center;
-  width: var(--control-size-lg);
-  height: var(--control-size-lg);
-  padding: 0;
-  color: var(--color-muted);
-  background: transparent;
-  border: 0;
-  border-radius: var(--radius-sm);
-  transition:
-    background var(--transition-fast),
-    color var(--transition-fast);
-}
-
-.projectButton:hover {
-  color: var(--color-text);
-  background: var(--color-panel-raised);
-}
-
-.projectButton svg {
-  width: var(--text-lg);
-  height: var(--text-lg);
-  stroke-width: 1.75;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.projectInfoButton {
-  display: grid;
-  flex: 0 0 auto;
-  place-items: center;
-  width: var(--control-size-md);
-  height: var(--control-size-md);
-  padding: 0;
-  color: var(--color-muted);
-  background: var(--color-panel-raised);
-  border: var(--border-width-thin) solid var(--color-line);
-  border-radius: var(--radius-sm);
-}
-
-.projectInfoButton:hover:not(:disabled) {
-  color: var(--color-accent);
-  border-color: var(--color-accent);
-}
-
-.projectInfoButton:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-}
-
-.projectInfoButton svg {
-  width: var(--text-lg);
-  height: var(--text-lg);
-  stroke-width: 1.75;
 }
 
 @media (max-width: compact) {

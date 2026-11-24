@@ -14,7 +14,6 @@
   -webkit-appearance: none;
   appearance: none;
   cursor: default;
-  background: var(--color-panel-raised);
   border: var(--border-width-thin) solid var(--color-line);
   border-radius: var(--radius-sm);
 }
@@ -24,7 +23,7 @@
   background: linear-gradient(
     to right,
     var(--color-accent) 0 var(--seek-progress),
-    var(--color-panel-raised) var(--seek-progress) 100%
+    var(--color-base) var(--seek-progress) 100%
   );
   border-radius: calc(var(--radius-sm) - var(--border-width-thin));
 }
@@ -42,7 +41,6 @@
 
 .root input::-moz-range-track {
   height: 2.8rem;
-  background: var(--color-panel-raised);
   border-radius: calc(var(--radius-sm) - var(--border-width-thin));
 }
 
