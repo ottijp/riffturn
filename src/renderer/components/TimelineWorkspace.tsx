@@ -5,7 +5,6 @@ import { PracticeSettingsPanel } from './PracticeSettingsPanel'
 import { SegmentActionLane } from './SegmentActionLane'
 import { SegmentSettingsPanel } from './SegmentSettingsPanel'
 import { TimelineSeekBar } from './TimelineSeekBar'
-import { TimelineToolbar } from './TimelineToolbar'
 import { WaveformTimeline } from './WaveformTimeline'
 import styles from './TimelineWorkspace.module.css'
 
@@ -107,7 +106,6 @@ export function TimelineWorkspace({
   return (
     <section className={styles.root}>
       <div className={styles.waveCard}>
-        <TimelineToolbar activeSegment={activeSegment} />
         <WaveformTimeline
           canvasRef={canvasRef}
           currentTime={currentTime}
@@ -138,6 +136,7 @@ export function TimelineWorkspace({
         />
       </div>
       <PlaybackController
+        activeSegment={activeSegment}
         audioLoading={audioLoading}
         currentTime={currentTime}
         duration={duration}

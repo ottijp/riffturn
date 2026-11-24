@@ -1,10 +1,12 @@
 import { Pause, Play, RotateCcw, StepBack, StepForward } from 'lucide-react'
-import type { LoopMode } from '../../shared/project'
+import type { LoopMode, StoredSegment } from '../../shared/project'
 import { formatGainDb } from '../lib/format'
 import styles from './PlaybackController.module.css'
 import { Button, IconButton } from './Button'
+import { TimelineToolbar } from './TimelineToolbar'
 
 type PlaybackControllerProps = {
+  activeSegment: StoredSegment
   audioLoading: boolean
   currentTime: number
   duration: number
@@ -23,6 +25,7 @@ type PlaybackControllerProps = {
 }
 
 export function PlaybackController({
+  activeSegment,
   audioLoading,
   currentTime,
   duration,
@@ -114,6 +117,7 @@ export function PlaybackController({
         <div className={styles.now}>
           <span className={styles.currentTime}>{formatTime(currentTime)}</span>
           <span className={styles.duration}> / {formatTime(duration)}</span>
+          <TimelineToolbar activeSegment={activeSegment} />
         </div>
         <label className={styles.masterVolume}>
           <span>

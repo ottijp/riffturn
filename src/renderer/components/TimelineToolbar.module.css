@@ -1,13 +1,5 @@
-.root {
-  display: flex;
-  gap: var(--space-sm);
-  align-items: center;
-  min-height: var(--control-size-md);
-  margin-bottom: var(--space-sm);
-}
-
 .status {
-  margin: 0;
   font-size: var(--text-xs);
   color: var(--color-text-shift);
+  overflow-wrap: anywhere;
 }
