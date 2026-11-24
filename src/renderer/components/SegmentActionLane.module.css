@@ -1,10 +1,8 @@
 .root {
   position: relative;
-  height: var(--control-size-2xl);
-  margin-top: var(--space-sm);
-  border-top: var(--border-width-thin) solid var(--color-line);
-  border-bottom: var(--border-width-thin) solid var(--color-line);
+  height: 5rem;
 }
+
 .slot {
   position: absolute;
   top: 0;
@@ -15,19 +13,20 @@
   align-items: center;
   justify-content: center;
   min-width: var(--control-size-lg);
-  border-inline-start: var(--border-width-thin) solid var(--color-line);
+  border-left: var(--border-width-thin) solid var(--color-line);
 }
+
 .meta {
   display: grid;
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-size: 0.625rem;
-  color: var(--color-text-shift);
+  font-size: var(--text-2xs);
   text-align: center;
   white-space: nowrap;
   user-select: none;
 }
+
 .loopButton {
   border-radius: var(--radius-pill);
 }

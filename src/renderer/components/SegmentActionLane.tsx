@@ -39,11 +39,10 @@ export function SegmentActionLane({
             </span>
             <IconButton
               className={styles.loopButton}
-              active={isLoopTarget}
               aria-label={`Set ${segment.label} as the loop range and play`}
               title={`Set ${segment.label} as the loop range and play`}
               onClick={() => onSetSingleSegmentLoop(segment)}
-              variant="ghost"
+              variant={isLoopTarget ? "primary" : "ghost"}
             >
               <Repeat2 />
             </IconButton>
