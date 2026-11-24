@@ -28,6 +28,9 @@ input
   margin: 0;
   color: var(--color-text);
 }
+p {
+  line-height: 1.5;
+}
 h1 {
   font-size: var(--text-xl);
 }

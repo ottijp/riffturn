@@ -1,6 +1,5 @@
 import styles from './AudioReloadPrompt.module.css'
-import { Button } from './Button'
-import { Dialog } from './Dialog'
+import { Dialog, DialogActions, DialogActionsButton } from './Dialog'
 
 type AudioReloadPromptProps = {
   isOpen: boolean
@@ -15,21 +14,26 @@ export function AudioReloadPrompt({ isOpen, onClose, onSelectAudio }: AudioReloa
     <Dialog
       closeOnBackdrop
       closeLabel="Close audio reload prompt"
-      eyebrow="AUDIO FILE REQUIRED"
       onClose={onClose}
       title="Relink your audio file"
     >
       <p className={styles.description}>
         The saved audio file could not be found or opened. Select the file if it has been moved.
       </p>
-      <div className={styles.actions}>
-        <Button variant="primary" onClick={onSelectAudio}>
+      <DialogActions>
+        <DialogActionsButton
+         variant="primary"
+         onClick={onSelectAudio}
+        >
           Select audio file
-        </Button>
-        <Button variant="secondary" onClick={onClose}>
+        </DialogActionsButton>
+        <DialogActionsButton
+         variant="secondary"
+         onClick={onClose}
+        >
           Not now
-        </Button>
-      </div>
+        </DialogActionsButton>
+      </DialogActions>
     </Dialog>
   )
 }
