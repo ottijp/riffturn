@@ -26,13 +26,12 @@ export function ProjectInfoDialog({ onClose, onSaveDescription, project }: Proje
     <Dialog
       closeOnBackdrop
       closeLabel="Close project information"
-      eyebrow="PROJECT INFORMATION"
       onClose={onClose}
       size="wide"
       title={project.title}
     >
-      <div className={styles.description}>
-        <label htmlFor="project-description">DESCRIPTION</label>
+      <div className={styles.formItem}>
+        <label className="eyebrow" htmlFor="project-description">DESCRIPTION</label>
         {project.isSample ? (
           <p>{project.description || 'No description.'}</p>
         ) : (
@@ -51,12 +50,12 @@ export function ProjectInfoDialog({ onClose, onSaveDescription, project }: Proje
           </>
         )}
       </div>
-      <div className={styles.path}>
-        <p>FILE PATH</p>
-        <code>{project.sourcePath}</code>
+      <div className={styles.formItem}>
+        <label className="eyebrow">FILE PATH</label>
+        <code className={styles.path}>{project.sourcePath}</code>
       </div>
-      <div className={styles.updatedAt}>
-        <p>LAST UPDATED</p>
+      <div className={styles.formItem}>
+        <label className="eyebrow">LAST UPDATED</label>
         <time dateTime={updatedAt.toISOString()}>{updatedAtLabel}</time>
       </div>
     </Dialog>
