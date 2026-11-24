@@ -1,7 +1,6 @@
 import type { RefObject } from 'react'
 import type { LoopMode, StoredSegment } from '../../shared/project'
 import styles from './WaveformTimeline.module.css'
-import { Button } from './Button'
 
 type WaveformTimelineProps = {
   canvasRef: RefObject<HTMLCanvasElement | null>
@@ -40,13 +39,13 @@ export function WaveformTimeline({
       <canvas ref={canvasRef} className={styles.canvas} />
       {loopMode !== 'none' && (
         <>
-          <span className={styles.prerollRange} style={rangeStyle(prerollStart, loopRange[0])} />
-          <span className={styles.loopRange} style={rangeStyle(loopRange[0], loopRange[1])} />
-          <span className={styles.postrollRange} style={rangeStyle(loopRange[1], postrollEnd)} />
+          <div className={styles.prerollRange} style={rangeStyle(prerollStart, loopRange[0])} />
+          <div className={styles.loopRange} style={rangeStyle(loopRange[0], loopRange[1])} />
+          <div className={styles.postrollRange} style={rangeStyle(loopRange[1], postrollEnd)} />
         </>
       )}
       {segments.map((segment) => (
-        <Button
+        <button
           key={segment.id}
           aria-label={`Select ${segment.label}`}
           aria-pressed={segment.id === selectedSegmentId}
@@ -61,14 +60,13 @@ export function WaveformTimeline({
             }
           }}
           className={styles.segment}
-          variant="ghost"
           style={{
             left: `${(segment.start / duration) * 100}%`,
             width: `${((segment.end - segment.start) / duration) * 100}%`,
           }}
         >
           <span>{segment.label}</span>
-        </Button>
+        </button>
       ))}
       <span className={styles.playhead} style={{ left: `${(currentTime / duration) * 100}%` }} />
     </div>
