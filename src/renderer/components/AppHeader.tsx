@@ -25,7 +25,6 @@ export function AppHeader({
     <header className={styles.header}>
       <div className={styles.headerActions}>
         <IconButton
-          className={styles.projectButton}
           aria-label="Open projects"
           title="Open projects"
           size="lg"
@@ -37,17 +36,14 @@ export function AppHeader({
       </div>
       <div className={styles.titleActions}>
         <h1 className={styles.title}>{title}</h1>
-        <IconButton aria-label="Edit Project name" onClick={() => setRenaming(true)}>
+        <IconButton
+          aria-label="Edit Project name"
+          title="Edit Project name"
+          variant="secondary"
+          onClick={() => setRenaming(true)}
+        >
           <Pencil />
         </IconButton>
-        {renaming && (
-          <RenameDialog
-            label="Project name"
-            value={title}
-            onClose={() => setRenaming(false)}
-            onSave={onTitleChange}
-          />
-        )}
         <IconButton
           className={styles.projectInfoButton}
           aria-label="Show project information"
@@ -59,6 +55,14 @@ export function AppHeader({
           <Info />
         </IconButton>
       </div>
+      {renaming && (
+        <RenameDialog
+          label="Project name"
+          value={title}
+          onClose={() => setRenaming(false)}
+          onSave={onTitleChange}
+        />
+      )}
     </header>
   )
 }
