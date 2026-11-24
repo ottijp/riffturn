@@ -1,9 +1,3 @@
-.content {
-  display: grid;
-  gap: var(--space-md);
-  margin-top: var(--space-lg);
-}
-
 .list {
   display: grid;
   gap: var(--space-xs);
@@ -26,16 +20,10 @@
   min-width: 0;
   text-align: left;
   overflow-wrap: anywhere;
-  user-select: text;
 }
 
-.empty,
 .error {
   margin: 0;
   font-size: var(--text-sm);
-  color: var(--color-text-shift);
-}
-
-.error {
   color: var(--color-danger);
 }

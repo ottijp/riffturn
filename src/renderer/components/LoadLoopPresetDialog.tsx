@@ -70,71 +70,68 @@ export function LoadLoopPresetDialog({
       <Dialog
         closeOnBackdrop
         closeLabel="Close loop settings dialog"
-        eyebrow="LOOP SETTINGS"
         title="Load loop setting"
         onClose={onClose}
       >
-        <div className={styles.content}>
-          {presets.length === 0 ? (
-            <p className={styles.empty}>No saved loop settings.</p>
-          ) : (
-            <ul className={styles.list}>
-              {presets.map((preset, index) => (
-                <li key={preset.id} className={styles.row}>
-                  <Button
-                    className={styles.loadButton}
-                    variant="ghost"
-                    disabled={busy}
-                    onClick={() => {
-                      onLoad(preset)
-                      onClose()
-                    }}
-                  >
-                    {preset.name}
-                  </Button>
-                  <IconButton
-                    aria-label={`Rename ${preset.name}`}
-                    title={`Rename ${preset.name}`}
-                    disabled={busy}
-                    onClick={() => setEditing(preset)}
-                  >
-                    <Pencil />
-                  </IconButton>
-                  <IconButton
-                    aria-label={`Move ${preset.name} up`}
-                    title={`Move ${preset.name} up`}
-                    disabled={busy || index === 0}
-                    onClick={() => void movePreset(index, -1)}
-                  >
-                    <ArrowUp />
-                  </IconButton>
-                  <IconButton
-                    aria-label={`Move ${preset.name} down`}
-                    title={`Move ${preset.name} down`}
-                    disabled={busy || index === presets.length - 1}
-                    onClick={() => void movePreset(index, 1)}
-                  >
-                    <ArrowDown />
-                  </IconButton>
-                  <IconButton
-                    aria-label={`Delete ${preset.name}`}
-                    title={`Delete ${preset.name}`}
-                    disabled={busy}
-                    variant="danger"
-                    onClick={() => void deletePreset(preset)}
-                  >
-                    <Trash2 />
-                  </IconButton>
-                </li>
-              ))}
-            </ul>
-          )}
-          {error && (
-            <p className={styles.error} role="alert">
-              {error}
-            </p>
-          )}
-        </div>
+        {presets.length === 0 ? (
+          <p>No saved loop settings.</p>
+        ) : (
+          <ul className={styles.list}>
+            {presets.map((preset, index) => (
+              <li key={preset.id} className={styles.row}>
+                <Button
+                  className={styles.loadButton}
+                  variant="ghost"
+                  disabled={busy}
+                  onClick={() => {
+                    onLoad(preset)
+                    onClose()
+                  }}
+                >
+                  {preset.name}
+                </Button>
+                <IconButton
+                  aria-label={`Rename ${preset.name}`}
+                  title={`Rename ${preset.name}`}
+                  disabled={busy}
+                  onClick={() => setEditing(preset)}
+                >
+                  <Pencil />
+                </IconButton>
+                <IconButton
+                  aria-label={`Move ${preset.name} up`}
+                  title={`Move ${preset.name} up`}
+                  disabled={busy || index === 0}
+                  onClick={() => void movePreset(index, -1)}
+                >
+                  <ArrowUp />
+                </IconButton>
+                <IconButton
+                  aria-label={`Move ${preset.name} down`}
+                  title={`Move ${preset.name} down`}
+                  disabled={busy || index === presets.length - 1}
+                  onClick={() => void movePreset(index, 1)}
+                >
+                  <ArrowDown />
+                </IconButton>
+                <IconButton
+                  aria-label={`Delete ${preset.name}`}
+                  title={`Delete ${preset.name}`}
+                  disabled={busy}
+                  variant="danger"
+                  onClick={() => void deletePreset(preset)}
+                >
+                  <Trash2 />
+                </IconButton>
+              </li>
+            ))}
+          </ul>
+        )}
+        {error && (
+          <p className={styles.error} role="alert">
+            {error}
+          </p>
+        )}
       </Dialog>
       {editing && (
         <RenameDialog
