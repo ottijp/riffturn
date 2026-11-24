@@ -153,6 +153,10 @@
   filter: contrast(10%) blur(1px);
 }
 
+.content {
+  flex: 1;
+}
+
 .backdrop {
   position: fixed;
   inset: 0;

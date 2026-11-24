@@ -1,8 +1,9 @@
 import { X } from 'lucide-react'
-import { useId, useLayoutEffect, useRef, type ReactNode, type RefObject } from 'react'
+import { useId, type ReactNode, type RefObject } from 'react'
 import { classNames } from '../lib/class-names'
 import styles from './Dialog.module.css'
 import { Button, IconButton, type ButtonProps } from './Button'
+import { Modal } from './Modal'
 
 type DialogProps = {
   children: ReactNode
@@ -32,65 +33,25 @@ export function Dialog({
   initialFocusRef,
 }: DialogProps) {
   const titleId = useId()
-  const dialogRef = useRef<HTMLDialogElement>(null)
-  const pointerStartedOnBackdrop = useRef(false)
-
-  useLayoutEffect(() => {
-    const dialog = dialogRef.current
-    if (!dialog) return
-    dialog.showModal()
-    initialFocusRef?.current?.focus()
-    return () => dialog.close()
-  }, [initialFocusRef])
-
-  const isBackdrop = (
-    event: React.MouseEvent<HTMLDialogElement> | React.PointerEvent<HTMLDialogElement>,
-  ) => {
-    const rect = event.currentTarget.getBoundingClientRect()
-    return (
-      event.clientX < rect.left ||
-      event.clientX > rect.right ||
-      event.clientY < rect.top ||
-      event.clientY > rect.bottom
-    )
-  }
-
   return (
-    <dialog
-      ref={dialogRef}
-      onCancel={(event) => {
-        event.preventDefault()
-        onClose()
-      }}
-      onPointerDown={(event) => {
-        // memorize if mouse down point is backdrop
-        pointerStartedOnBackdrop.current = isBackdrop(event)
-      }}
-      onClick={(event) => {
-        // close if both start and end point is backdrop
-        if (closeOnBackdrop && pointerStartedOnBackdrop.current && isBackdrop(event)) onClose()
-        pointerStartedOnBackdrop.current = false
-      }}
+    <Modal
+      closeOnBackdrop={closeOnBackdrop}
+      initialFocusRef={initialFocusRef}
+      onClose={onClose}
       className={classNames(
         styles.dialog,
         size === 'wide' && styles.wide,
         size === 'narrow' && styles.narrow,
       )}
-      aria-labelledby={titleId}
+      labelledBy={titleId}
     >
       <div className={styles.heading}>
-        <div>
-          <h2 id={titleId}>{title}</h2>
-        </div>
-        <IconButton
-          aria-label={closeLabel}
-          variant="ghost"
-          onClick={onClose}
-        >
+        <h2 id={titleId}>{title}</h2>
+        <IconButton aria-label={closeLabel} variant="ghost" onClick={onClose}>
           <X />
         </IconButton>
       </div>
       {children}
-    </dialog>
+    </Modal>
   )
 }

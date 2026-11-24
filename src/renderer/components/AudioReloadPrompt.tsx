@@ -1,4 +1,3 @@
-import styles from './AudioReloadPrompt.module.css'
 import { Dialog, DialogActions, DialogActionsButton } from './Dialog'
 
 type AudioReloadPromptProps = {
