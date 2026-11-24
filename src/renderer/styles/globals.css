@@ -35,7 +35,8 @@ p,
 textarea {
   line-height: 1.5;
 }
-textarea {
+textarea,
+select {
   padding: var(--space-sm);
 }
 h1 {

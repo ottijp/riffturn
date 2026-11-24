@@ -30,6 +30,7 @@ export function SegmentSettingsPanel({
   segment,
 }: SegmentSettingsPanelProps) {
   const [renaming, setRenaming] = useState(false)
+  // specify nearest index
   const speedIndex = playbackSpeedSteps.reduce(
     (closestIndex, candidate, index) =>
       Math.abs(candidate - segment.speed) <
@@ -41,12 +42,20 @@ export function SegmentSettingsPanel({
 
   return (
     <section className={styles.root} aria-label="Segment settings">
-      <p className={styles.eyebrow}>SEGMENT SETTINGS</p>
+      <p className="eyebrow">SEGMENT SETTINGS</p>
       <div className={styles.selectGroup}>
-        <label className={styles.selectLabel} htmlFor="segment-select">
+        <label className="eyebrow" htmlFor="segment-select">
           Segment
         </label>
         <div className={styles.selectRow}>
+          <IconButton
+            aria-label="Add segment at playback position"
+            title="Add segment at playback position"
+            size="xl"
+            onClick={onAdd}
+          >
+            <Plus />
+          </IconButton>
           <select
             id="segment-select"
             value={segment.id}
@@ -61,31 +70,20 @@ export function SegmentSettingsPanel({
               </option>
             ))}
           </select>
+          <IconButton aria-label="Edit Segment name" size="xl" onClick={() => setRenaming(true)}>
+            <Pencil />
+          </IconButton>
           <IconButton
-            aria-label="Add segment at playback position"
-            className={styles.addButton}
-            title="Add segment at playback position"
-            onClick={onAdd}
+            aria-label={`Delete ${segment.label}`}
+            title={`Delete ${segment.label}`}
+            variant="danger"
+            size="xl"
+            onClick={onDelete}
           >
-            <Plus />
+            <Trash2 />
           </IconButton>
         </div>
       </div>
-      <div className={styles.title}>
-        <h2>{segment.label}</h2>
-        <IconButton aria-label="Edit Segment name" onClick={() => setRenaming(true)}>
-          <Pencil />
-        </IconButton>
-      </div>
-      {renaming && (
-        <RenameDialog
-          key={segment.id}
-          label="Segment name"
-          value={segment.label}
-          onClose={() => setRenaming(false)}
-          onSave={onNameChange}
-        />
-      )}
       <div className={styles.range}>
         <span>{formatDuration(segment.start)}</span>
         <span>—</span>
@@ -119,16 +117,15 @@ export function SegmentSettingsPanel({
           />
         </label>
       </div>
-      <div className={styles.actions}>
-        <IconButton
-          aria-label={`Delete ${segment.label}`}
-          title={`Delete ${segment.label}`}
-          variant="danger"
-          onClick={onDelete}
-        >
-          <Trash2 />
-        </IconButton>
-      </div>
+      {renaming && (
+        <RenameDialog
+          key={segment.id}
+          label="Segment name"
+          value={segment.label}
+          onClose={() => setRenaming(false)}
+          onSave={onNameChange}
+        />
+      )}
     </section>
   )
 }
