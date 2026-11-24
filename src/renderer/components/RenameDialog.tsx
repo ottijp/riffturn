@@ -57,7 +57,7 @@ export function RenameDialog({
     >
       <form id={formId} className={styles.form} onSubmit={(event) => void submit(event)}>
         <label>
-          <div className='eyebrow'>{label}</div>
+          <div className="eyebrow">{label}</div>
           <input
             ref={inputRef}
             onFocus={(event) => event.currentTarget.select()}

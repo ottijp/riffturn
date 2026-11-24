@@ -20,16 +20,10 @@ export function AudioReloadPrompt({ isOpen, onClose, onSelectAudio }: AudioReloa
         The saved audio file could not be found or opened. Select the file if it has been moved.
       </p>
       <DialogActions>
-        <DialogActionsButton
-         variant="primary"
-         onClick={onSelectAudio}
-        >
+        <DialogActionsButton variant="primary" onClick={onSelectAudio}>
           Select audio file
         </DialogActionsButton>
-        <DialogActionsButton
-         variant="secondary"
-         onClick={onClose}
-        >
+        <DialogActionsButton variant="secondary" onClick={onClose}>
           Not now
         </DialogActionsButton>
       </DialogActions>

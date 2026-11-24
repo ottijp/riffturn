@@ -3,13 +3,21 @@
   --color-shift-normal: 0.2;
   --color-shift-direction: -1;
   --color-text: hsl(210deg 23 95);
-  --color-text-shift: oklch(from var(--color-text) calc(l + var(--color-shift-direction) * var(--color-shift-normal)) c h);
+  --color-text-shift: oklch(
+    from var(--color-text) calc(l + var(--color-shift-direction) * var(--color-shift-normal)) c h
+  );
   --color-base: hsl(210deg 23 11);
-  --color-base-shift-subtle: oklch(from var(--color-base) calc(l - var(--color-shift-direction) * var(--color-shift-subtle)) c h);
+  --color-base-shift-subtle: oklch(
+    from var(--color-base) calc(l - var(--color-shift-direction) * var(--color-shift-subtle)) c h
+  );
   --color-line: hsl(210deg 23 23);
   --color-accent: hsl(70deg 100 70);
-  --color-accent-shift: oklch(from var(--color-accent) calc(l + var(--color-shift-direction) * var(--color-shift-normal)) c h);
-  --color-accent-shift-subtle: oklch(from var(--color-accent) calc(l + var(--color-shift-direction) * var(--color-shift-subtle)) c h);
+  --color-accent-shift: oklch(
+    from var(--color-accent) calc(l + var(--color-shift-direction) * var(--color-shift-normal)) c h
+  );
+  --color-accent-shift-subtle: oklch(
+    from var(--color-accent) calc(l + var(--color-shift-direction) * var(--color-shift-subtle)) c h
+  );
   --color-accent-line: rgb(231 255 103 / 72%);
   --color-accent-line-muted: rgb(231 255 103 / 46%);
   --color-danger: hsl(0deg 100 75);

@@ -24,7 +24,7 @@ const initialSegments: StoredSegment[] = [
 
 const segmentRestartThresholdSeconds = 3
 
-export function PracticeSessionPage({ buildYear }: { buildYear: number }) {
+export function PracticeSessionPage() {
   const [title, setTitle] = useState('Midnight Drive')
   const [description, setDescription] = useState('')
   const [duration, setDuration] = useState(96)

@@ -61,7 +61,7 @@ export function SaveLoopPresetDialog({
           <DialogActionsButton variant="secondary" onClick={onClose}>
             Cancel
           </DialogActionsButton>
-          <DialogActionsButton  disabled={saving} loading={saving} type="submit" variant="primary">
+          <DialogActionsButton disabled={saving} loading={saving} type="submit" variant="primary">
             {saving ? 'Saving…' : 'Save'}
           </DialogActionsButton>
         </DialogActions>

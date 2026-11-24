@@ -6,7 +6,6 @@ export function getStaticPaths() {
   return ['ja', 'en', 'es', 'pt-BR'].map((locale) => ({ params: { locale } }))
 }
 
-const buildYear = new Date().getFullYear()
 ---
 
 <!doctype html>
@@ -16,6 +15,6 @@ const buildYear = new Date().getFullYear()
     <title>RiffTurn</title>
   </head>
   <body>
-    <App client:only="react" buildYear={buildYear} />
+    <App client:only="react" />
   </body>
 </html>

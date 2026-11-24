@@ -1,4 +1,4 @@
-import { Info, Music, Plus, Trash2, X } from 'lucide-react'
+import { Info, Music, Trash2, X } from 'lucide-react'
 import { useId, useLayoutEffect, useState } from 'react'
 import type { ProjectSummary } from '../../shared/project'
 import { formatDuration } from '../lib/format'

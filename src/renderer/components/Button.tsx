@@ -52,9 +52,7 @@ export function Button({
       type={type}
     >
       {loading ? <span className={styles.loadingIndicator} aria-hidden="true" /> : <></>}
-      <div className={styles.content}>
-        {children}
-      </div>
+      <div className={styles.content}>{children}</div>
     </button>
   )
 }
@@ -64,5 +62,12 @@ export function IconButton({ className, ...props }: IconButtonProps) {
 }
 
 export function BackdropButton({ className, ...props }: BackdropButtonProps) {
-  return <Button tabIndex={-1} aria-hidden="true" {...props} className={classNames(styles.backdrop, className)} />
+  return (
+    <Button
+      tabIndex={-1}
+      aria-hidden="true"
+      {...props}
+      className={classNames(styles.backdrop, className)}
+    />
+  )
 }

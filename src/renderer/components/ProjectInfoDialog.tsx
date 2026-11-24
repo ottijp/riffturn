@@ -31,7 +31,9 @@ export function ProjectInfoDialog({ onClose, onSaveDescription, project }: Proje
       title={project.title}
     >
       <div className={styles.formItem}>
-        <label className="eyebrow" htmlFor="project-description">DESCRIPTION</label>
+        <label className="eyebrow" htmlFor="project-description">
+          DESCRIPTION
+        </label>
         {project.isSample ? (
           <p>{project.description || 'No description.'}</p>
         ) : (
