@@ -74,5 +74,4 @@
   width: var(--border-width-normal);
   pointer-events: none;
   background: var(--color-text);
-  box-shadow: 0 0 0 var(--border-width-thick) hsl(from var(--color-text) h s l / 10%);
 }
