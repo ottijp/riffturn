@@ -25,7 +25,7 @@ async function createPeaks(file: File): Promise<number[]> {
   }
 }
 
-export function useWaveform() {
+export function useWaveform(projectId: string | null) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [peaks, setPeaks] = useState<number[]>([])
 
@@ -60,7 +60,7 @@ export function useWaveform() {
       if (!context) return
       context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
       context.clearRect(0, 0, bounds.width, bounds.height)
-      context.fillStyle = getComputedStyle(canvas).getPropertyValue('--color-wave')
+      context.fillStyle = getComputedStyle(canvas).getPropertyValue('--color-base-shift')
       const middle = bounds.height / 2
       const step = bounds.width / peaks.length
       peaks.forEach((peak, index) => {
@@ -72,7 +72,7 @@ export function useWaveform() {
     observer.observe(canvas)
     draw()
     return () => observer.disconnect()
-  }, [peaks])
+  }, [peaks, projectId])
 
   return { analyze, canvasRef, clear, load }
 }

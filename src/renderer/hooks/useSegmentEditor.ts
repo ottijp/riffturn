@@ -3,13 +3,11 @@ import type { StoredSegment } from '../../shared/project'
 
 type UseSegmentEditorOptions = {
   duration: number
-  initialSegments: StoredSegment[]
-  onNotice: (message: string) => void
 }
 
-export function useSegmentEditor({ duration, initialSegments, onNotice }: UseSegmentEditorOptions) {
-  const [segments, setSegments] = useState(initialSegments)
-  const [selectedId, setSelectedId] = useState(initialSegments[0]?.id ?? '')
+export function useSegmentEditor({ duration }: UseSegmentEditorOptions) {
+  const [segments, setSegments] = useState<StoredSegment[]>([])
+  const [selectedId, setSelectedId] = useState<string | null>(null)
   const selectedSegment = useMemo(
     () => segments.find((segment) => segment.id === selectedId) ?? segments[0],
     [segments, selectedId],
@@ -17,7 +15,7 @@ export function useSegmentEditor({ duration, initialSegments, onNotice }: UseSeg
 
   const replaceSegments = (next: StoredSegment[]) => {
     setSegments(next)
-    setSelectedId(next[0]?.id ?? '')
+    setSelectedId(next[0]?.id ?? null)
   }
   const selectSegment = (segment: StoredSegment) => setSelectedId(segment.id)
   const updateSelected = (key: keyof StoredSegment, value: string | number) => {
@@ -31,15 +29,14 @@ export function useSegmentEditor({ duration, initialSegments, onNotice }: UseSeg
     const splitAt = Math.max(0, Math.min(duration, currentTime))
     const target = segments.find(
       (segment, index) =>
-        splitAt >= segment.start &&
+        segment.start <= splitAt &&
         (splitAt < segment.end || (index === segments.length - 1 && splitAt <= segment.end)),
     )
     if (
       !target ||
       splitAt <= target.start + minimumLength ||
-      splitAt >= target.end - minimumLength
+      target.end - minimumLength <= splitAt
     ) {
-      onNotice('The playback position is too close to the segment edge. Add it within the segment.')
       return
     }
     const index = segments.findIndex((segment) => segment.id === target.id)
@@ -54,15 +51,11 @@ export function useSegmentEditor({ duration, initialSegments, onNotice }: UseSeg
     next.splice(index + 1, 0, nextSegment)
     setSegments(next)
     setSelectedId(nextSegment.id)
-    onNotice(`Added “${nextSegment.label}” by splitting the segment at the playback position.`)
   }
   const deleteSelected = (): string | null => {
     if (!selectedSegment) return null
     const index = segments.findIndex((segment) => segment.id === selectedSegment.id)
     if (segments.length === 1) {
-      onNotice(
-        'The last segment cannot be deleted. At least one segment must cover the whole track.',
-      )
       return null
     }
     if (
@@ -72,18 +65,15 @@ export function useSegmentEditor({ duration, initialSegments, onNotice }: UseSeg
     )
       return null
     const next = [...segments]
-    const replacementIndex = index > 0 ? index - 1 : 1
+    const replacementIndex = 0 < index ? index - 1 : 1
     const replacement = next[replacementIndex]
     next[replacementIndex] =
-      index > 0
+      0 < index
         ? { ...replacement, end: selectedSegment.end }
         : { ...replacement, start: selectedSegment.start }
     next.splice(index, 1)
     setSegments(next)
-    setSelectedId(next[index > 0 ? index - 1 : 0].id)
-    onNotice(
-      `Deleted “${selectedSegment.label}” and merged its time range into the adjacent segment.`,
-    )
+    setSelectedId(next[0 < index ? index - 1 : 0].id)
     return selectedSegment.id
   }
 

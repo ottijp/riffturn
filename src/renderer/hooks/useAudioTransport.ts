@@ -11,7 +11,6 @@ type UseAudioTransportOptions = {
   loopRange: [number, number]
   masterGainDb: number
   onMissingSource: () => void
-  onNotice: (message: string) => void
   isProjectsLoading: () => boolean
 }
 
@@ -25,7 +24,6 @@ export function useAudioTransport({
   loopRange,
   masterGainDb,
   onMissingSource,
-  onNotice,
   isProjectsLoading,
 }: UseAudioTransportOptions) {
   const audioRef = useRef<HTMLAudioElement>(null)
@@ -39,7 +37,7 @@ export function useAudioTransport({
   const activeSegment = useMemo(
     () =>
       segments.find((segment) => currentTime >= segment.start && currentTime < segment.end) ??
-      segments.at(-1)!,
+      segments.at(-1),
     [currentTime, segments],
   )
 
@@ -69,7 +67,6 @@ export function useAudioTransport({
   const startPractice = (startAt: number) => {
     const audio = audioRef.current
     if (isProjectsLoading() || audioLoading) {
-      onNotice(isProjectsLoading() ? 'Preparing projects…' : 'Loading audio…')
       return
     }
     if (!audio || !sourceUrl) {
@@ -82,7 +79,7 @@ export function useAudioTransport({
       void audio
         .play()
         .then(() => setPlaying(true))
-        .catch(() => onNotice('Could not start playback. Try the play button again.'))
+        .catch(() => undefined)
     }
     if (defaultDelayBeforeMs === 0) {
       play()
@@ -94,13 +91,12 @@ export function useAudioTransport({
         audio.pause()
         timerRef.current = window.setTimeout(play, defaultDelayBeforeMs)
       })
-      .catch(() => onNotice('Could not start playback. Try the play button again.'))
+      .catch(() => undefined)
   }
   const togglePlayback = async () => {
     const audio = audioRef.current
     if (!audio) return
     if (isProjectsLoading() || audioLoading) {
-      onNotice(isProjectsLoading() ? 'Preparing projects…' : 'Loading audio…')
       return
     }
     if (!sourceUrl) {
@@ -112,7 +108,7 @@ export function useAudioTransport({
         await audio.play()
         setPlaying(true)
       } catch {
-        onNotice('Could not start playback. Try the play button again.')
+        return
       }
     } else {
       audio.pause()
@@ -121,7 +117,7 @@ export function useAudioTransport({
   }
   useEffect(() => {
     const audio = audioRef.current
-    if (!audio) return
+    if (!audio || !activeSegment) return
     audio.playbackRate = activeSegment.speed
     audio.preservesPitch = true
     audio.volume = Math.min(1, Math.pow(10, (activeSegment.gainDb + masterGainDb) / 20))
@@ -140,7 +136,7 @@ export function useAudioTransport({
     if (!audio) return
     if (
       loopMode !== 'none' &&
-      audio.currentTime >= Math.min(duration, loopRange[1] + defaultPostrollMs / 1000)
+      Math.min(duration, loopRange[1] + defaultPostrollMs / 1000) <= audio.currentTime
     ) {
       startPractice(loopRange[0])
       return
@@ -156,7 +152,7 @@ export function useAudioTransport({
     void audio
       .play()
       .then(() => setPlaying(true))
-      .catch(() => onNotice('Could not start autoplay. Press the play button.'))
+      .catch(() => undefined)
   }
   const audioProps = {
     ref: audioRef,

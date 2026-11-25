@@ -4,7 +4,6 @@ import type { ProjectRecord, ProjectSummary } from '../../shared/project'
 
 type UseProjectsOptions = {
   onInitialProject: (projectId: string) => Promise<void>
-  onNotice: (message: string) => void
 }
 
 function summaryOf(project: ProjectRecord): ProjectSummary {
@@ -17,13 +16,11 @@ function summaryOf(project: ProjectRecord): ProjectSummary {
   }
 }
 
-export function useProjects({ onInitialProject, onNotice }: UseProjectsOptions) {
+export function useProjects({ onInitialProject }: UseProjectsOptions) {
   const [projects, setProjects] = useState<ProjectSummary[]>([])
   const [loading, setLoading] = useState(true)
   const initialProjectRef = useRef(onInitialProject)
-  const noticeRef = useRef(onNotice)
   initialProjectRef.current = onInitialProject
-  noticeRef.current = onNotice
 
   const refresh = async () => {
     const next = await desktopApi().listProjects()
@@ -36,9 +33,8 @@ export function useProjects({ onInitialProject, onNotice }: UseProjectsOptions) 
       .then(async (next) => {
         if (cancelled) return
         if (next[0]) await initialProjectRef.current(next[0].projectId)
-        else noticeRef.current('No projects yet. Add an audio file or sample project.')
       })
-      .catch(() => noticeRef.current('Could not open saved projects.'))
+      .catch(() => undefined)
       .finally(() => {
         if (!cancelled) setLoading(false)
       })
@@ -53,7 +49,7 @@ export function useProjects({ onInitialProject, onNotice }: UseProjectsOptions) 
     ])
     void desktopApi()
       .saveProject(project)
-      .catch(() => noticeRef.current('Could not save settings.'))
+      .catch(() => undefined)
   }
   const addSamples = async () => {
     const added = await desktopApi().addSampleProjects()

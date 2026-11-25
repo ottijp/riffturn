@@ -7,3 +7,7 @@
     var(--color-base) 60%
   );
 }
+
+.emptyState {
+  padding: var(--space-sm) var(--space-2xl);
+}
