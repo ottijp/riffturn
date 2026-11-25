@@ -165,7 +165,9 @@ export function PracticeSettingsPanel({
         {loopMode === 'time' && (
           <div className={styles.loopSegmentControls}>
             <div className={styles.timeLoopField}>
-              <label className="eyebrow" htmlFor="loop-start-time">Start</label>
+              <label className="eyebrow" htmlFor="loop-start-time">
+                Start
+              </label>
               <div className={styles.timeLoopInput}>
                 <input
                   id="loop-start-time"
@@ -195,7 +197,9 @@ export function PracticeSettingsPanel({
               →
             </span>
             <div className={styles.timeLoopField}>
-              <label className="eyebrow" htmlFor="loop-end-time">End</label>
+              <label className="eyebrow" htmlFor="loop-end-time">
+                End
+              </label>
               <div className={styles.timeLoopInput}>
                 <input
                   id="loop-end-time"

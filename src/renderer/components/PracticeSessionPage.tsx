@@ -385,7 +385,7 @@ export function PracticeSessionPage() {
           segmentCount={segments.segments.length}
           segments={segments.segments}
           selectedIndex={segments.segments.findIndex(
-              (segment) => segment.id === transport.activeSegment?.id,
+            (segment) => segment.id === transport.activeSegment?.id,
           )}
           selectedSegment={segments.selectedSegment}
           loopPresets={loopPresets.presets}

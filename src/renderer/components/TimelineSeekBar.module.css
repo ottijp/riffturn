@@ -20,8 +20,8 @@
     var(--color-accent) 0 var(--seek-progress),
     var(--color-base) var(--seek-progress) 100%
   );
-  border-radius: var(--radius-sm);
   border: var(--border-width-thin) solid var(--color-line);
+  border-radius: var(--radius-sm);
 }
 
 .root input::-webkit-slider-thumb {
