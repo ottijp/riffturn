@@ -5,6 +5,7 @@ import { formatDuration } from '../lib/format'
 import { Slider } from './Slider'
 import { LoopModeSelector } from './LoopModeSelector'
 import { Button, IconButton } from './Button'
+import { Panel, PanelActions } from './Panel'
 import { SaveLoopPresetDialog } from './SaveLoopPresetDialog'
 import { LoadLoopPresetDialog } from './LoadLoopPresetDialog'
 import styles from './PracticeSettingsPanel.module.css'
@@ -121,8 +122,7 @@ export function PracticeSettingsPanel({
   }
 
   return (
-    <section className={styles.root} aria-label="Track practice settings">
-      <h2 className="eyebrow">PLAYBACK SETTINGS</h2>
+    <Panel aria-label="Track practice settings" title="PLAYBACK SETTINGS">
       <div className={styles.loopSettings}>
         <div>
           <div className="eyebrow">LOOP</div>
@@ -261,7 +261,7 @@ export function PracticeSettingsPanel({
           />
         </div>
       )}
-      <div className={styles.presetActions}>
+      <PanelActions>
         <Button
           disabled={loopMode === 'none'}
           title={loopMode === 'none' ? 'Set a loop range before saving.' : undefined}
@@ -270,7 +270,7 @@ export function PracticeSettingsPanel({
           Save
         </Button>
         <Button onClick={() => setLoadPresetDialogOpen(true)}>Load</Button>
-      </div>
+      </PanelActions>
       {savePresetDialogOpen && (
         <SaveLoopPresetDialog
           existingNames={loopPresets.map((preset) => preset.name)}
@@ -288,6 +288,6 @@ export function PracticeSettingsPanel({
           onLoad={onLoadLoopPreset}
         />
       )}
-    </section>
+    </Panel>
   )
 }

@@ -6,6 +6,7 @@ import { RenameDialog } from './RenameDialog'
 import styles from './SegmentSettingsPanel.module.css'
 import { IconButton } from './Button'
 import { Slider } from './Slider'
+import { Panel } from './Panel'
 
 type SegmentSettingsPanelProps = {
   onAdd: () => void
@@ -42,8 +43,7 @@ export function SegmentSettingsPanel({
   )
 
   return (
-    <section className={styles.root} aria-label="Segment settings">
-      <p className="eyebrow">SEGMENT SETTINGS</p>
+    <Panel aria-label="Segment settings" title="SEGMENT SETTINGS">
       <div className={styles.selectGroup}>
         <label className="eyebrow" htmlFor="segment-select">
           Segment
@@ -119,6 +119,6 @@ export function SegmentSettingsPanel({
           onSave={onNameChange}
         />
       )}
-    </section>
+    </Panel>
   )
 }

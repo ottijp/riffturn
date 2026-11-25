@@ -1,16 +1,5 @@
 @value compact from '../styles/breakpoints.css';
 
-.root {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-  padding: var(--space-md);
-  container-type: inline-size;
-  background: var(--color-base);
-  border: var(--border-width-thin) solid var(--color-line);
-  border-radius: var(--radius-md);
-}
-
 .timingControls {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -21,18 +10,6 @@
   .timingControls {
     grid-template-columns: minmax(0, 1fr);
   }
-}
-
-.root input {
-  width: 100%;
-  accent-color: var(--color-accent);
-}
-
-.presetActions {
-  display: flex;
-  gap: var(--space-xs);
-  justify-content: end;
-  margin-top: auto;
 }
 
 .loopSegmentControls {

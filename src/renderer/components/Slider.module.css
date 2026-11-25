@@ -1,6 +1,5 @@
 .root input {
   width: 100%;
-  accent-color: var(--color-accent);
 }
 
 .heading {
@@ -11,11 +10,16 @@
   min-height: var(--control-size-sm);
 }
 
+.heading label,
+.root output {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  user-select: none;
+}
+
 .heading label {
   margin: 0;
-  font-size: var(--text-sm);
   color: var(--color-text-shift);
-  user-select: none;
 }
 
 .spacer {
@@ -24,6 +28,4 @@
 
 .root output {
   margin-left: auto;
-  font-size: var(--text-sm);
-  user-select: none;
 }
