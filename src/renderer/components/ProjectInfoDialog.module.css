@@ -22,7 +22,7 @@
 }
 
 .path {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: var(--text-sm);
   line-break: anywhere;
   overflow-wrap: anywhere;
