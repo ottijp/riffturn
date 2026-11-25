@@ -37,20 +37,3 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-md);
 }
-
-.control {
-  display: grid;
-  gap: var(--space-xs);
-  font-size: var(--text-sm);
-  color: var(--color-text-shift);
-}
-
-.control span {
-  display: flex;
-  justify-content: space-between;
-  user-select: none;
-}
-
-.control input {
-  accent-color: var(--color-accent);
-}

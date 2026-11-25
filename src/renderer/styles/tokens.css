@@ -1,6 +1,7 @@
 :root {
   --color-shift-subtle: 0.05;
   --color-shift-normal: 0.18;
+  --color-shift-strong: 0.4;
   --color-shift-direction: -1;
   --color-text: hsl(210deg 23 95);
   --color-text-shift: oklch(
@@ -20,6 +21,9 @@
   );
   --color-accent-shift-subtle: oklch(
     from var(--color-accent) calc(l + var(--color-shift-direction) * var(--color-shift-subtle)) c h
+  );
+  --color-accent-shift-strong: oklch(
+    from var(--color-accent) calc(l + var(--color-shift-direction) * var(--color-shift-strong)) c h
   );
   --color-danger: hsl(0deg 100 75);
   --color-overlay: rgb(0 0 0 / 50%);

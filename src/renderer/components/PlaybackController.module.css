@@ -38,26 +38,7 @@
   color: var(--color-text-shift);
 }
 
-.masterVolume {
-  display: grid;
-  gap: var(--space-xs);
-  min-width: 10rem;
+.leftVr {
   padding-left: var(--space-md);
-  font-size: var(--text-xs);
-  color: var(--color-text-shift);
   border-left: var(--border-width-thin) solid var(--color-line);
-}
-
-.masterVolume span {
-  display: flex;
-  justify-content: space-between;
-  user-select: none;
-}
-
-.masterVolume output {
-  color: var(--color-text);
-}
-
-.masterVolume input {
-  accent-color: var(--color-accent);
 }

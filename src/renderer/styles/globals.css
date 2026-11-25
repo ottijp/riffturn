@@ -43,6 +43,12 @@ select,
 input {
   height: 3rem;
 }
+input:focus-visible,
+select:focus-visible,
+button:focus-visible
+{
+  outline: var(--border-width-normal) solid var(--color-accent-shift-strong);
+}
 h1 {
   font-size: var(--text-xl);
 }
@@ -55,6 +61,7 @@ h2 {
   font-size: var(--text-xs);
   font-weight: var(--font-weight-display);
   color: var(--color-text-shift);
+  user-select: none;
 }
 
 .form-error {

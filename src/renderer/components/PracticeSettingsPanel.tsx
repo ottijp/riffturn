@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Crosshair } from 'lucide-react'
 import type { LoopMode, SavedLoopPreset, StoredSegment } from '../../shared/project'
 import { formatDuration } from '../lib/format'
-import { HelpTooltip } from './HelpTooltip'
+import { Slider } from './Slider'
 import { LoopModeSelector } from './LoopModeSelector'
 import { Button, IconButton } from './Button'
 import { SaveLoopPresetDialog } from './SaveLoopPresetDialog'
@@ -58,7 +58,6 @@ export function PracticeSettingsPanel({
   const [timeLoopEndDraft, setTimeLoopEndDraft] = useState(loopRange[1].toFixed(2))
   const [savePresetDialogOpen, setSavePresetDialogOpen] = useState(false)
   const [loadPresetDialogOpen, setLoadPresetDialogOpen] = useState(false)
-  const [openHelp, setOpenHelp] = useState<'delay' | 'preroll' | 'postroll' | null>(null)
   const loopStartIndex = Math.max(
     0,
     segments.findIndex((segment) => segment.start <= loopRange[0] && loopRange[0] < segment.end),
@@ -230,76 +229,36 @@ export function PracticeSettingsPanel({
       </div>
       {loopMode !== 'none' && (
         <div className={styles.timingControls}>
-          <div>
-            <span className={styles.sliderLabel}>
-              <span className="eyebrow">
-                Start delay{' '}
-                <HelpTooltip
-                  label="About start delay"
-                  isOpen={openHelp === 'delay'}
-                  onOpenChange={(open) => setOpenHelp(open ? 'delay' : null)}
-                >
-                  Wait for the specified number of seconds before playback starts.
-                </HelpTooltip>
-              </span>
-              <output>{(defaultDelayBeforeMs / 1000).toFixed(1)} s</output>
-            </span>
-            <input
-              type="range"
-              min="0"
-              max="10"
-              step=".5"
-              value={defaultDelayBeforeMs / 1000}
-              onChange={(event) => onDefaultDelayBeforeChange(Number(event.target.value) * 1000)}
-            />
-          </div>
-          <div>
-            <span className={styles.sliderLabel}>
-              <span className="eyebrow">
-                Preroll{' '}
-                <HelpTooltip
-                  label="About preroll"
-                  isOpen={openHelp === 'preroll'}
-                  onOpenChange={(open) => setOpenHelp(open ? 'preroll' : null)}
-                >
-                  Play from before the start of the loop range to hear the lead-in.
-                </HelpTooltip>
-              </span>
-              <output>{defaultPrerollMs / 1000} s</output>
-            </span>
-            <input
-              type="range"
-              min="0"
-              max="10"
-              step=".5"
-              value={defaultPrerollMs / 1000}
-              onChange={(event) => onDefaultPrerollChange(Number(event.target.value) * 1000)}
-            />
-          </div>
-          <div>
-            <span className={styles.sliderLabel}>
-              <span className="eyebrow">
-                Postroll{' '}
-                <HelpTooltip
-                  label="About postroll"
-                  isOpen={openHelp === 'postroll'}
-                  onOpenChange={(open) => setOpenHelp(open ? 'postroll' : null)}
-                >
-                  Continue playing for the specified number of seconds after the loop range before
-                  repeating.
-                </HelpTooltip>
-              </span>
-              <output>{defaultPostrollMs / 1000} s</output>
-            </span>
-            <input
-              type="range"
-              min="0"
-              max="10"
-              step=".5"
-              value={defaultPostrollMs / 1000}
-              onChange={(event) => onDefaultPostrollChange(Number(event.target.value) * 1000)}
-            />
-          </div>
+          <Slider
+            label="Start delay"
+            formatValue={(value) => `${value.toFixed(1)} s`}
+            min={0}
+            max={10}
+            step={0.5}
+            value={defaultDelayBeforeMs / 1000}
+            onChange={(value) => onDefaultDelayBeforeChange(value * 1000)}
+            help="Wait for the specified number of seconds before playback starts."
+          />
+          <Slider
+            label="Preroll"
+            formatValue={(value) => `${value} s`}
+            min={0}
+            max={10}
+            step={0.5}
+            value={defaultPrerollMs / 1000}
+            onChange={(value) => onDefaultPrerollChange(value * 1000)}
+            help="Play from before the start of the loop range to hear the lead-in."
+          />
+          <Slider
+            label="Postroll"
+            formatValue={(value) => `${value} s`}
+            min={0}
+            max={10}
+            step={0.5}
+            value={defaultPostrollMs / 1000}
+            onChange={(value) => onDefaultPostrollChange(value * 1000)}
+            help="Continue playing for the specified number of seconds after the loop range before repeating."
+          />
         </div>
       )}
       <div className={styles.presetActions}>

@@ -1,0 +1,29 @@
+.root input {
+  width: 100%;
+  accent-color: var(--color-accent);
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  align-items: center;
+  min-height: var(--control-size-sm);
+}
+
+.heading label {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-shift);
+  user-select: none;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.root output {
+  margin-left: auto;
+  font-size: var(--text-sm);
+  user-select: none;
+}

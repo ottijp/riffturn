@@ -4,6 +4,7 @@ import { formatGainDb } from '../lib/format'
 import styles from './PlaybackController.module.css'
 import { Button, IconButton } from './Button'
 import { TimelineToolbar } from './TimelineToolbar'
+import { Slider } from './Slider'
 
 type PlaybackControllerProps = {
   activeSegment: StoredSegment
@@ -119,20 +120,17 @@ export function PlaybackController({
           <span className={styles.duration}> / {formatTime(duration)}</span>
           <TimelineToolbar activeSegment={activeSegment} />
         </div>
-        <label className={styles.masterVolume}>
-          <span>
-            MASTER <output>{formatGainDb(masterGainDb)}</output>
-          </span>
-          <input
-            aria-label="Master volume"
-            type="range"
-            min="-48"
-            max="24"
-            step="1"
-            value={masterGainDb}
-            onChange={(event) => onMasterGainChange(Number(event.target.value))}
-          />
-        </label>
+        <Slider
+          className={styles.leftVr}
+          label="Master Volume"
+          ariaLabel="Master volume"
+          formatValue={formatGainDb}
+          min={-48}
+          max={24}
+          step={1}
+          value={masterGainDb}
+          onChange={onMasterGainChange}
+        />
       </div>
     </div>
   )

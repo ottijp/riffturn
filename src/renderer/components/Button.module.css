@@ -66,6 +66,10 @@
   border-color: var(--color-accent-shift);
 }
 
+.primary:focus-visible {
+  outline-width: var(--border-width-thick);
+}
+
 .secondary {
   color: var(--color-text);
   background: var(--color-base);

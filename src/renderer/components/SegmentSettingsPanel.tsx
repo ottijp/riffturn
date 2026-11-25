@@ -5,6 +5,7 @@ import { formatDuration, formatGainDb } from '../lib/format'
 import { RenameDialog } from './RenameDialog'
 import styles from './SegmentSettingsPanel.module.css'
 import { IconButton } from './Button'
+import { Slider } from './Slider'
 
 type SegmentSettingsPanelProps = {
   onAdd: () => void
@@ -90,32 +91,24 @@ export function SegmentSettingsPanel({
         <span>{formatDuration(segment.end)}</span>
       </div>
       <div className={styles.controls}>
-        <label className={styles.control}>
-          <span>
-            Playback speed <output>{segment.speed.toFixed(2)}×</output>
-          </span>
-          <input
-            type="range"
-            min="0"
-            max={playbackSpeedSteps.length - 1}
-            step="1"
-            value={speedIndex}
-            onChange={(event) => onSpeedChange(playbackSpeedSteps[Number(event.target.value)] ?? 1)}
-          />
-        </label>
-        <label className={styles.control}>
-          <span>
-            Volume <output>{formatGainDb(segment.gainDb)}</output>
-          </span>
-          <input
-            type="range"
-            min="-12"
-            max="12"
-            step="1"
-            value={segment.gainDb}
-            onChange={(event) => onGainChange(Number(event.target.value))}
-          />
-        </label>
+        <Slider
+          label="Playback speed"
+          formatValue={() => `${segment.speed.toFixed(2)}×`}
+          min={0}
+          max={playbackSpeedSteps.length - 1}
+          step={1}
+          value={speedIndex}
+          onChange={(value) => onSpeedChange(playbackSpeedSteps[value] ?? 1)}
+        />
+        <Slider
+          label="Volume"
+          formatValue={formatGainDb}
+          min={-12}
+          max={12}
+          step={1}
+          value={segment.gainDb}
+          onChange={onGainChange}
+        />
       </div>
       {renaming && (
         <RenameDialog
