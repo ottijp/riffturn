@@ -453,7 +453,6 @@ export function PracticeSessionPage() {
         }}
         onMasterGainChange={settings.setMasterGainDb}
         onMoveSegment={moveSegment}
-        onNotice={setNotice}
         onOpenSegmentSettings={segments.selectSegment}
         onSeek={(time) => transport.seek(time)}
         onSegmentGainChange={(value) => segments.updateSelected('gainDb', value)}

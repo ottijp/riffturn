@@ -35,20 +35,19 @@ textarea {
   line-height: 1.5;
 }
 textarea,
-select {
+select,
+input {
   padding: var(--space-sm);
+}
+select,
+input {
+  height: 3rem;
 }
 h1 {
   font-size: var(--text-xl);
 }
 h2 {
   font-size: var(--text-lg);
-}
-input {
-  padding: var(--space-sm);
-  background: var(--color-base);
-  border: var(--border-width-thin) solid var(--color-line);
-  border-radius: var(--radius-sm);
 }
 
 .eyebrow {

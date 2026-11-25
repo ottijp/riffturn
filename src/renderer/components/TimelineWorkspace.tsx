@@ -33,7 +33,6 @@ type TimelineWorkspaceProps = {
   onLoadLoopPreset: (preset: SavedLoopPreset) => void
   onMasterGainChange: (gainDb: number) => void
   onMoveSegment: (offset: -1 | 1) => void
-  onNotice: (message: string) => void
   onOpenSegmentSettings: (segment: StoredSegment) => void
   onSeek: (time: number, source: 'seekbar' | 'skip-back' | 'skip-forward') => void
   onSegmentGainChange: (gainDb: number) => void
@@ -81,7 +80,6 @@ export function TimelineWorkspace({
   onLoadLoopPreset,
   onMasterGainChange,
   onMoveSegment,
-  onNotice,
   onOpenSegmentSettings,
   onSeek,
   onSegmentGainChange,
@@ -183,7 +181,6 @@ export function TimelineWorkspace({
           onLoadLoopPreset={onLoadLoopPreset}
           onLoopModeChange={onLoopModeChange}
           onLoopRangeChange={onLoopRangeChange}
-          onNotice={onNotice}
           onSaveLoopPreset={onSaveLoopPreset}
           loopPresets={loopPresets}
         />

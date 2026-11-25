@@ -28,7 +28,6 @@ type PracticeSettingsPanelProps = {
   onRenameLoopPreset: (id: string, newName: string, overwrite: boolean) => Promise<void>
   onReorderLoopPresets: (ids: string[]) => Promise<void>
   onLoadLoopPreset: (preset: SavedLoopPreset) => void
-  onNotice: (message: string) => void
   onSaveLoopPreset: (name: string, overwrite: boolean) => Promise<void>
   loopPresets: SavedLoopPreset[]
   segments: StoredSegment[]
@@ -51,7 +50,6 @@ export function PracticeSettingsPanel({
   onRenameLoopPreset,
   onReorderLoopPresets,
   onLoadLoopPreset,
-  onNotice,
   onSaveLoopPreset,
   loopPresets,
   segments,
@@ -63,24 +61,27 @@ export function PracticeSettingsPanel({
   const [openHelp, setOpenHelp] = useState<'delay' | 'preroll' | 'postroll' | null>(null)
   const loopStartIndex = Math.max(
     0,
-    segments.findIndex((segment) => loopRange[0] >= segment.start && loopRange[0] < segment.end),
+    segments.findIndex((segment) => segment.start <= loopRange[0] && loopRange[0] < segment.end),
   )
   const loopEndIndex = Math.max(
     loopStartIndex,
-    segments.findIndex((segment) => loopRange[1] > segment.start && loopRange[1] <= segment.end),
+    segments.findIndex((segment) => segment.start < loopRange[1] && loopRange[1] <= segment.end),
   )
 
   useEffect(() => {
+    // format time precision
     if (loopMode !== 'time') return
     setTimeLoopStartDraft(loopRange[0].toFixed(2))
     setTimeLoopEndDraft(loopRange[1].toFixed(2))
   }, [loopMode, loopRange])
 
+  // commit user input time boundary
   const commitTimeLoopBoundary = (boundary: Boundary) => {
     const draft = boundary === 'start' ? timeLoopStartDraft : timeLoopEndDraft
     if (draft === loopRange[boundary === 'start' ? 0 : 1].toFixed(2)) return
     const value = Number(draft)
     if (draft.trim() === '' || !Number.isFinite(value)) {
+      // revert draft in case of invalid input
       if (boundary === 'start') setTimeLoopStartDraft(loopRange[0].toFixed(2))
       else setTimeLoopEndDraft(loopRange[1].toFixed(2))
       return
@@ -90,7 +91,7 @@ export function PracticeSettingsPanel({
       (boundary === 'start' && time > loopRange[1]) ||
       (boundary === 'end' && time < loopRange[0])
     ) {
-      onNotice('The start time must be before the end time.')
+      // revert draft in case of invalid time order
       if (boundary === 'start') setTimeLoopStartDraft(loopRange[0].toFixed(2))
       else setTimeLoopEndDraft(loopRange[1].toFixed(2))
       return
@@ -109,53 +110,29 @@ export function PracticeSettingsPanel({
   }
 
   const setLoopStartSegment = (index: number) => {
+    // keep consistency of segment order
     const endIndex = Math.max(index, loopEndIndex)
     onLoopRangeChange([segments[index].start, segments[endIndex].end])
   }
 
   const setLoopEndSegment = (index: number) => {
+    // keep consistency of segment order
     const startIndex = Math.min(index, loopStartIndex)
     onLoopRangeChange([segments[startIndex].start, segments[index].end])
   }
 
   return (
     <section className={styles.root} aria-label="Track practice settings">
-      {savePresetDialogOpen && (
-        <SaveLoopPresetDialog
-          existingNames={loopPresets.map((preset) => preset.name)}
-          onClose={() => setSavePresetDialogOpen(false)}
-          onSave={onSaveLoopPreset}
-        />
-      )}
-      {loadPresetDialogOpen && (
-        <LoadLoopPresetDialog
-          presets={loopPresets}
-          onClose={() => setLoadPresetDialogOpen(false)}
-          onDelete={onDeleteLoopPreset}
-          onRename={onRenameLoopPreset}
-          onReorder={onReorderLoopPresets}
-          onLoad={onLoadLoopPreset}
-        />
-      )}
-      <p className={styles.eyebrow}>PLAYBACK SETTINGS</p>
+      <h2 className="eyebrow">PLAYBACK SETTINGS</h2>
       <div className={styles.loopSettings}>
-        <div className={styles.loopSettingsHeader}>
-          <div>
-            <span className={styles.loopSettingsLabel}>LOOP</span>
-            <strong>
-              {loopMode === 'none'
-                ? 'No loop'
-                : loopMode === 'segment'
-                  ? 'Segment range'
-                  : 'Time range'}
-            </strong>
-          </div>
+        <div>
+          <div className="eyebrow">LOOP</div>
           <LoopModeSelector mode={loopMode} onChange={onLoopModeChange} />
         </div>
         {loopMode === 'segment' && (
           <div className={styles.loopSegmentControls}>
-            <label>
-              <span>Start</span>
+            <div>
+              <div className="eyebrow">Start</div>
               <select
                 value={loopStartIndex}
                 onChange={(event) => setLoopStartSegment(Number(event.target.value))}
@@ -166,12 +143,12 @@ export function PracticeSettingsPanel({
                   </option>
                 ))}
               </select>
-            </label>
+            </div>
             <span className={styles.loopRangeArrow} aria-hidden="true">
               →
             </span>
-            <label>
-              <span>End</span>
+            <div>
+              <div className="eyebrow">End</div>
               <select
                 value={loopEndIndex}
                 onChange={(event) => setLoopEndSegment(Number(event.target.value))}
@@ -182,13 +159,13 @@ export function PracticeSettingsPanel({
                   </option>
                 ))}
               </select>
-            </label>
+            </div>
           </div>
         )}
         {loopMode === 'time' && (
           <div className={styles.loopSegmentControls}>
             <div className={styles.timeLoopField}>
-              <label htmlFor="loop-start-time">Start</label>
+              <label className="eyebrow" htmlFor="loop-start-time">Start</label>
               <div className={styles.timeLoopInput}>
                 <input
                   id="loop-start-time"
@@ -207,6 +184,7 @@ export function PracticeSettingsPanel({
                 <IconButton
                   aria-label="Set loop start to current position"
                   title="Set loop start to current position"
+                  size="xl"
                   onClick={() => setTimeLoopBoundaryToCurrentTime('start')}
                 >
                   <Crosshair />
@@ -217,7 +195,7 @@ export function PracticeSettingsPanel({
               →
             </span>
             <div className={styles.timeLoopField}>
-              <label htmlFor="loop-end-time">End</label>
+              <label className="eyebrow" htmlFor="loop-end-time">End</label>
               <div className={styles.timeLoopInput}>
                 <input
                   id="loop-end-time"
@@ -236,6 +214,7 @@ export function PracticeSettingsPanel({
                 <IconButton
                   aria-label="Set loop end to current position"
                   title="Set loop end to current position"
+                  size="xl"
                   onClick={() => setTimeLoopBoundaryToCurrentTime('end')}
                 >
                   <Crosshair />
@@ -247,9 +226,9 @@ export function PracticeSettingsPanel({
       </div>
       {loopMode !== 'none' && (
         <div className={styles.timingControls}>
-          <label>
-            <span>
-              <span className={styles.settingLabel}>
+          <div>
+            <span className={styles.sliderLabel}>
+              <span className="eyebrow">
                 Start delay{' '}
                 <HelpTooltip
                   label="About start delay"
@@ -269,10 +248,10 @@ export function PracticeSettingsPanel({
               value={defaultDelayBeforeMs / 1000}
               onChange={(event) => onDefaultDelayBeforeChange(Number(event.target.value) * 1000)}
             />
-          </label>
-          <label>
-            <span>
-              <span className={styles.settingLabel}>
+          </div>
+          <div>
+            <span className={styles.sliderLabel}>
+              <span className="eyebrow">
                 Preroll{' '}
                 <HelpTooltip
                   label="About preroll"
@@ -292,10 +271,10 @@ export function PracticeSettingsPanel({
               value={defaultPrerollMs / 1000}
               onChange={(event) => onDefaultPrerollChange(Number(event.target.value) * 1000)}
             />
-          </label>
-          <label>
-            <span>
-              <span className={styles.settingLabel}>
+          </div>
+          <div>
+            <span className={styles.sliderLabel}>
+              <span className="eyebrow">
                 Postroll{' '}
                 <HelpTooltip
                   label="About postroll"
@@ -316,7 +295,7 @@ export function PracticeSettingsPanel({
               value={defaultPostrollMs / 1000}
               onChange={(event) => onDefaultPostrollChange(Number(event.target.value) * 1000)}
             />
-          </label>
+          </div>
         </div>
       )}
       <div className={styles.presetActions}>
@@ -329,6 +308,23 @@ export function PracticeSettingsPanel({
         </Button>
         <Button onClick={() => setLoadPresetDialogOpen(true)}>Load</Button>
       </div>
+      {savePresetDialogOpen && (
+        <SaveLoopPresetDialog
+          existingNames={loopPresets.map((preset) => preset.name)}
+          onClose={() => setSavePresetDialogOpen(false)}
+          onSave={onSaveLoopPreset}
+        />
+      )}
+      {loadPresetDialogOpen && (
+        <LoadLoopPresetDialog
+          presets={loopPresets}
+          onClose={() => setLoadPresetDialogOpen(false)}
+          onDelete={onDeleteLoopPreset}
+          onRename={onRenameLoopPreset}
+          onReorder={onReorderLoopPresets}
+          onLoad={onLoadLoopPreset}
+        />
+      )}
     </section>
   )
 }
