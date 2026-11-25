@@ -12,8 +12,6 @@
   -webkit-appearance: none;
   appearance: none;
   cursor: default;
-  border: var(--border-width-thin) solid var(--color-line);
-  border-radius: var(--radius-sm);
 }
 
 .root input::-webkit-slider-runnable-track {
@@ -22,7 +20,8 @@
     var(--color-accent) 0 var(--seek-progress),
     var(--color-base) var(--seek-progress) 100%
   );
-  border-radius: calc(var(--radius-sm) - var(--border-width-thin));
+  border-radius: var(--radius-sm);
+  border: var(--border-width-thin) solid var(--color-line);
 }
 
 .root input::-webkit-slider-thumb {
