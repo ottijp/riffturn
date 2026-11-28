@@ -6,8 +6,6 @@
 
 RiffTurn is a desktop app for practicing by repeatedly playing your favorite parts of an audio track.
 
-**RiffTurn is still in beta. The UI may change significantly in the future. The author uses macOS, so the app has not been thoroughly tested on Windows or Linux. Instructions on how to use the app are not yet available.**
-
 ![Main screen](docs/images/main-screen.png)
 
 ## Download
