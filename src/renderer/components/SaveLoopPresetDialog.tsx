@@ -46,9 +46,9 @@ export function SaveLoopPresetDialog({
       initialFocusRef={inputRef}
       onClose={onClose}
     >
-      <form onSubmit={(event) => void submit(event)}>
+      <form className={styles.form} onSubmit={(event) => void submit(event)}>
         <label>
-          Name
+          <div className="eyebrow">Name</div>
           <input
             ref={inputRef}
             maxLength={100}
