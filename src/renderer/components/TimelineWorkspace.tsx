@@ -119,8 +119,6 @@ export function TimelineWorkspace({
         />
         <SegmentActionLane
           duration={duration}
-          loopMode={loopMode}
-          loopRange={loopRange}
           segments={segments}
           onSetSingleSegmentLoop={onSetSingleSegmentLoop}
         />

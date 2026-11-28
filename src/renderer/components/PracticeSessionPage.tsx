@@ -284,14 +284,6 @@ export function PracticeSessionPage() {
     transport.seek(target.start)
   }
   const setSingleSegmentLoop = (segment: StoredSegment) => {
-    const isTarget =
-      settings.loopMode === 'segment' &&
-      settings.loopRange[0] === segment.start &&
-      settings.loopRange[1] === segment.end
-    if (isTarget) {
-      settings.setLoopMode('none')
-      return
-    }
     segments.selectSegment(segment)
     settings.setLoopMode('segment')
     settings.setLoopRange([segment.start, segment.end])
