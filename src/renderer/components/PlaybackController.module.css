@@ -28,6 +28,11 @@
   user-select: none;
 }
 
+.currentTime,
+.duration {
+  font-family: var(--font-mono);
+}
+
 .currentTime {
   font-size: var(--text-lg);
   font-weight: var(--font-weight-strong);
