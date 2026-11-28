@@ -30,6 +30,7 @@ export function PracticeSessionPage() {
   const [projectDrawerOpen, setProjectDrawerOpen] = useState(false)
   const [projectInfo, setProjectInfo] = useState<ProjectRecord | null>(null)
   const [reloadPromptOpen, setReloadPromptOpen] = useState(false)
+  const [reloadError, setReloadError] = useState('')
   const [fileLoadMode, setFileLoadMode] = useState<'new' | 'existing' | 'replacement' | null>(null)
   const sourceLoadIdRef = useRef(0)
   const projectsLoadingRef = useRef(true)
@@ -38,6 +39,7 @@ export function PracticeSessionPage() {
   const settings = usePracticeSettings({ duration, segments: segments.segments })
   const loopPresets = useLoopPresets(projectId)
   const openReloadPrompt = () => {
+    setReloadError('')
     setReloadPromptOpen(true)
   }
   const transport = useAudioTransport({
@@ -150,13 +152,13 @@ export function PracticeSessionPage() {
         if (cancelled || details.hash === fileHash) return
         transport.stop()
         transport.clearSource()
-        setReloadPromptOpen(true)
+        openReloadPrompt()
       })
       .catch(() => {
         if (cancelled) return
         transport.stop()
         transport.clearSource()
-        setReloadPromptOpen(true)
+        openReloadPrompt()
       })
     return () => {
       cancelled = true
@@ -168,7 +170,26 @@ export function PracticeSessionPage() {
       const path = await desktopApi().chooseAudioFile()
       if (!path) return
       const details = await desktopApi().inspectAudioFile(path)
+      if (!isNewProject && (!projectId || !fileHash || details.hash !== fileHash)) {
+        setReloadError(
+          'This audio file does not match the original. Select the original audio file.',
+        )
+        return
+      }
       const file = await readAudioFile(path)
+      if (!isNewProject) {
+        setSourcePath(path)
+        setReloadError('')
+        setReloadPromptOpen(false)
+        transport.playAfterLoadRef.current = true
+        sourceLoadIdRef.current += 1
+        transport.stop()
+        transport.setSourceFile(file)
+        transport.setAudioLoading(true)
+        setFileLoadMode('replacement')
+        void waveform.analyze(file, details.hash).catch(() => undefined)
+        return
+      }
       const matching = await desktopApi().findProjectByHash(details.hash)
       if (matching) {
         applyProject({ ...matching, sourcePath: path, isSample: false }, file)
@@ -176,33 +197,21 @@ export function PracticeSessionPage() {
         setFileLoadMode('existing')
         return
       }
-      if (
-        !isNewProject &&
-        projectId &&
-        fileHash &&
-        fileHash !== details.hash &&
-        !window.confirm(
-          'This differs from the saved audio file. Apply the current segment settings to this file? The original hash will be updated.',
-        )
-      ) {
-        return
-      }
       setFileHash(details.hash)
       setSourcePath(path)
       setIsSample(false)
       setTitle(details.name.replace(/\.[^/.]+$/, ''))
-      if (isNewProject) {
-        setProjectId(null)
-        setDescription('')
-      }
+      setProjectId(null)
+      setDescription('')
       transport.playAfterLoadRef.current = true
       sourceLoadIdRef.current += 1
       transport.stop()
       transport.setSourceFile(file)
       transport.setAudioLoading(true)
-      setFileLoadMode(isNewProject || !projectId ? 'new' : 'replacement')
+      setFileLoadMode('new')
       void waveform.analyze(file, details.hash).catch(() => undefined)
     } catch {
+      if (!isNewProject) setReloadError('Could not open this audio file. Please try again.')
       return
     }
   }
@@ -412,9 +421,9 @@ export function PracticeSessionPage() {
       />
       <AudioReloadPrompt
         isOpen={reloadPromptOpen}
+        error={reloadError}
         onClose={() => setReloadPromptOpen(false)}
         onSelectAudio={() => {
-          setReloadPromptOpen(false)
           void selectAudioFile(false)
         }}
       />
