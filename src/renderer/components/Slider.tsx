@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useId, useState, type CSSProperties } from 'react'
 import { HelpTooltip } from './HelpTooltip'
 import styles from './Slider.module.css'
 
@@ -54,6 +54,7 @@ export function Slider({
         max={max}
         step={step}
         value={value}
+        style={{ '--slider-progress': `${((value - min) / (max - min)) * 100}%` } as CSSProperties}
         onChange={(event) => onChange(Number(event.target.value))}
       />
     </div>
