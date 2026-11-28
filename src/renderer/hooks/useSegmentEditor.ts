@@ -40,10 +40,13 @@ export function useSegmentEditor({ duration }: UseSegmentEditorOptions) {
       return
     }
     const index = segments.findIndex((segment) => segment.id === target.id)
+    const labels = new Set(segments.map((segment) => segment.label))
+    let number = segments.length + 1
+    while (labels.has(`Segment ${number}`)) number += 1
     const nextSegment: StoredSegment = {
       ...target,
       id: 'segment-' + Date.now(),
-      label: 'Segment ' + (segments.length + 1),
+      label: `Segment ${number}`,
       start: splitAt,
     }
     const next = [...segments]
