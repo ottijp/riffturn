@@ -24,7 +24,7 @@ export function ProjectInfoDialog({ onClose, onSaveDescription, project }: Proje
 
   return (
     <Dialog
-      closeOnBackdrop
+      closeOnBackdrop={description === project.description}
       closeLabel="Close project information"
       onClose={onClose}
       size="wide"
