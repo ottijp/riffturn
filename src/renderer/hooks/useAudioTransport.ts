@@ -10,6 +10,7 @@ type UseAudioTransportOptions = {
   loopMode: LoopMode
   loopRange: [number, number]
   masterGainDb: number
+  masterSpeed: number
   onMissingSource: () => void
   isProjectsLoading: () => boolean
 }
@@ -23,6 +24,7 @@ export function useAudioTransport({
   loopMode,
   loopRange,
   masterGainDb,
+  masterSpeed,
   onMissingSource,
   isProjectsLoading,
 }: UseAudioTransportOptions) {
@@ -118,10 +120,10 @@ export function useAudioTransport({
   useEffect(() => {
     const audio = audioRef.current
     if (!audio || !activeSegment) return
-    audio.playbackRate = activeSegment.speed
+    audio.playbackRate = activeSegment.speed * masterSpeed
     audio.preservesPitch = true
     audio.volume = Math.min(1, Math.pow(10, (activeSegment.gainDb + masterGainDb) / 20))
-  }, [activeSegment, masterGainDb])
+  }, [activeSegment, masterGainDb, masterSpeed])
   useEffect(
     () => () => {
       stop()

@@ -14,7 +14,9 @@ type PlaybackControllerProps = {
   formatTime: (value: number) => string
   loopMode: LoopMode
   masterGainDb: number
+  masterSpeed: number
   onMasterGainChange: (gainDb: number) => void
+  onMasterSpeedChange: (speed: number) => void
   onMoveSegment: (offset: -1 | 1) => void
   onSeek: (time: number, source: 'skip-back' | 'skip-forward') => void
   onStartPractice: () => void
@@ -33,7 +35,9 @@ export function PlaybackController({
   formatTime,
   loopMode,
   masterGainDb,
+  masterSpeed,
   onMasterGainChange,
+  onMasterSpeedChange,
   onMoveSegment,
   onSeek,
   onStartPractice,
@@ -118,19 +122,30 @@ export function PlaybackController({
         <div className={styles.now}>
           <span className={styles.currentTime}>{formatTime(currentTime)}</span>
           <span className={styles.duration}> / {formatTime(duration)}</span>
-          <TimelineToolbar activeSegment={activeSegment} />
+          <TimelineToolbar activeSegment={activeSegment} masterSpeed={masterSpeed} />
         </div>
-        <Slider
-          className={styles.leftVr}
-          label="Master Volume"
-          ariaLabel="Master volume"
-          formatValue={formatGainDb}
-          min={-48}
-          max={24}
-          step={1}
-          value={masterGainDb}
-          onChange={onMasterGainChange}
-        />
+        <div className={styles.masterControls}>
+          <Slider
+            label="Master Speed"
+            ariaLabel="Master speed"
+            formatValue={(value) => `${value.toFixed(2)}×`}
+            min={0.5}
+            max={1}
+            step={0.05}
+            value={masterSpeed}
+            onChange={onMasterSpeedChange}
+          />
+          <Slider
+            label="Master Volume"
+            ariaLabel="Master volume"
+            formatValue={formatGainDb}
+            min={-48}
+            max={24}
+            step={1}
+            value={masterGainDb}
+            onChange={onMasterGainChange}
+          />
+        </div>
       </div>
     </div>
   )

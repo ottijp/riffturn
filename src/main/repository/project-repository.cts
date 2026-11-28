@@ -22,6 +22,7 @@ type ProjectRow = {
   is_sample: number
   updated_at: number
   master_gain_db: number
+  master_speed: number
   default_delay_before_ms: number
   default_preroll_ms: number
   default_postroll_ms: number
@@ -104,6 +105,7 @@ function projectFromRows(row: ProjectRow, segments: SegmentRow[], loop: LoopRow)
     })),
     loopSettings: loopSettingsFromRow(loop),
     masterGainDb: row.master_gain_db,
+    masterSpeed: row.master_speed,
     defaultDelayBeforeMs: row.default_delay_before_ms,
     defaultPrerollMs: row.default_preroll_ms,
     defaultPostrollMs: row.default_postroll_ms,
@@ -142,8 +144,8 @@ export function createProjectRepository(database: ApplicationDatabase): ProjectR
   const saveProject = database.prepare(`
     INSERT INTO projects(
       project_id, title, description, duration, file_hash, source_path, is_sample, updated_at,
-      master_gain_db, default_delay_before_ms, default_preroll_ms, default_postroll_ms
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      master_gain_db, master_speed, default_delay_before_ms, default_preroll_ms, default_postroll_ms
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT(project_id) DO UPDATE SET
       title = excluded.title,
       description = excluded.description,
@@ -153,6 +155,7 @@ export function createProjectRepository(database: ApplicationDatabase): ProjectR
       is_sample = excluded.is_sample,
       updated_at = excluded.updated_at,
       master_gain_db = excluded.master_gain_db,
+      master_speed = excluded.master_speed,
       default_delay_before_ms = excluded.default_delay_before_ms,
       default_preroll_ms = excluded.default_preroll_ms,
       default_postroll_ms = excluded.default_postroll_ms
@@ -257,6 +260,7 @@ export function createProjectRepository(database: ApplicationDatabase): ProjectR
         Number(project.isSample),
         project.updatedAt,
         project.masterGainDb,
+        project.masterSpeed,
         project.defaultDelayBeforeMs,
         project.defaultPrerollMs,
         project.defaultPostrollMs,

@@ -51,6 +51,7 @@ export function PracticeSessionPage() {
     loopMode: settings.loopMode,
     loopRange: settings.loopRange,
     masterGainDb: settings.masterGainDb,
+    masterSpeed: settings.masterSpeed,
     onMissingSource: openReloadPrompt,
     isProjectsLoading: () => projectsLoadingRef.current,
   })
@@ -123,6 +124,7 @@ export function PracticeSessionPage() {
       segments: segments.segments,
       loopSettings: settings.loopSettings,
       masterGainDb: settings.masterGainDb,
+      masterSpeed: settings.masterSpeed,
       defaultDelayBeforeMs: settings.defaultDelayBeforeMs,
       defaultPrerollMs: settings.defaultPrerollMs,
       defaultPostrollMs: settings.defaultPostrollMs,
@@ -139,6 +141,7 @@ export function PracticeSessionPage() {
     segments.segments,
     settings.loopSettings,
     settings.masterGainDb,
+    settings.masterSpeed,
     settings.defaultDelayBeforeMs,
     settings.defaultPrerollMs,
     settings.defaultPostrollMs,
@@ -233,6 +236,7 @@ export function PracticeSessionPage() {
     setDuration(trackDuration)
     segments.replaceSegments([first])
     settings.setLoopRange([0, trackDuration])
+    settings.setMasterSpeed(1)
     transport.setCurrentTime(0)
     setProjectId(crypto.randomUUID())
     setFileLoadMode(null)
@@ -281,7 +285,8 @@ export function PracticeSessionPage() {
     // Account for playback speed so the configured real-time duration restarts the current segment.
     if (offset === -1) {
       const elapsedInSegment = transport.currentTime - transport.activeSegment.start
-      const restartThreshold = transport.activeSegment.speed * segmentRestartThresholdSeconds
+      const restartThreshold =
+        transport.activeSegment.speed * settings.masterSpeed * segmentRestartThresholdSeconds
       if (activeIndex === 0 || restartThreshold <= elapsedInSegment) {
         transport.seek(transport.activeSegment.start)
         return
@@ -346,6 +351,7 @@ export function PracticeSessionPage() {
           loopMode={settings.loopMode}
           loopRange={settings.loopRange}
           masterGainDb={settings.masterGainDb}
+          masterSpeed={settings.masterSpeed}
           onAddSegment={() => segments.addSegment(transport.currentTime)}
           onDefaultDelayBeforeChange={settings.setDefaultDelayBeforeMs}
           onDefaultPostrollChange={settings.setDefaultPostrollMs}
@@ -363,6 +369,7 @@ export function PracticeSessionPage() {
             settings.applyLoopSettings(preset.loopSettings)
           }}
           onMasterGainChange={settings.setMasterGainDb}
+          onMasterSpeedChange={settings.setMasterSpeed}
           onMoveSegment={moveSegment}
           onOpenSegmentSettings={segments.selectSegment}
           onSeek={(time) => transport.seek(time)}

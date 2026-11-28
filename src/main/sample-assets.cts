@@ -62,6 +62,7 @@ export const sampleAssets = [
       ],
       loopSettings: { mode: 'none' },
       masterGainDb: 0,
+      masterSpeed: 1,
       defaultDelayBeforeMs: 1500,
       defaultPrerollMs: 1000,
       defaultPostrollMs: 1000,

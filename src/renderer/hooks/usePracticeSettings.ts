@@ -32,6 +32,7 @@ function resolveLoopRange(
 
 export function usePracticeSettings({ duration, segments }: UsePracticeSettingsOptions) {
   const [masterGainDb, setMasterGainDb] = useState(0)
+  const [masterSpeed, setMasterSpeed] = useState(1)
   const [defaultDelayBeforeMs, setDefaultDelayBeforeMs] = useState(0)
   const [defaultPrerollMs, setDefaultPrerollMs] = useState(0)
   const [defaultPostrollMs, setDefaultPostrollMs] = useState(0)
@@ -53,6 +54,7 @@ export function usePracticeSettings({ duration, segments }: UsePracticeSettingsO
 
   const applyProjectSettings = (project: ProjectRecord) => {
     setMasterGainDb(Math.max(-48, Math.min(24, project.masterGainDb)))
+    setMasterSpeed(Math.max(0.5, Math.min(1, project.masterSpeed)))
     setLoopSettings(project.loopSettings)
     setDefaultDelayBeforeMs(project.defaultDelayBeforeMs)
     setDefaultPrerollMs(project.defaultPrerollMs)
@@ -116,6 +118,8 @@ export function usePracticeSettings({ duration, segments }: UsePracticeSettingsO
     loopRange,
     loopSettings,
     masterGainDb,
+    masterSpeed,
+    setMasterSpeed,
     setDefaultDelayBeforeMs,
     setDefaultPostrollMs,
     setDefaultPrerollMs,

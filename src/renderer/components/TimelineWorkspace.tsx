@@ -20,6 +20,7 @@ type TimelineWorkspaceProps = {
   loopMode: LoopMode
   loopRange: [number, number]
   masterGainDb: number
+  masterSpeed: number
   onAddSegment: () => void
   onDefaultDelayBeforeChange: (value: number) => void
   onDefaultPostrollChange: (value: number) => void
@@ -32,6 +33,7 @@ type TimelineWorkspaceProps = {
   onLoopRangeChange: (range: [number, number]) => void
   onLoadLoopPreset: (preset: SavedLoopPreset) => void
   onMasterGainChange: (gainDb: number) => void
+  onMasterSpeedChange: (speed: number) => void
   onMoveSegment: (offset: -1 | 1) => void
   onOpenSegmentSettings: (segment: StoredSegment) => void
   onSeek: (time: number, source: 'seekbar' | 'skip-back' | 'skip-forward') => void
@@ -67,6 +69,7 @@ export function TimelineWorkspace({
   loopMode,
   loopRange,
   masterGainDb,
+  masterSpeed,
   onAddSegment,
   onDefaultDelayBeforeChange,
   onDefaultPostrollChange,
@@ -79,6 +82,7 @@ export function TimelineWorkspace({
   onLoopRangeChange,
   onLoadLoopPreset,
   onMasterGainChange,
+  onMasterSpeedChange,
   onMoveSegment,
   onOpenSegmentSettings,
   onSeek,
@@ -139,7 +143,9 @@ export function TimelineWorkspace({
         formatTime={formatDuration}
         loopMode={loopMode}
         masterGainDb={masterGainDb}
+        masterSpeed={masterSpeed}
         onMasterGainChange={onMasterGainChange}
+        onMasterSpeedChange={onMasterSpeedChange}
         onMoveSegment={onMoveSegment}
         onSeek={onSeek}
         onStartPractice={onStartPractice}

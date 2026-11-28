@@ -14,9 +14,14 @@
   align-items: center;
 }
 
-.left,
-.right {
+.left {
   justify-content: end;
+}
+
+.right {
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  justify-content: center;
 }
 
 .iconButton {
@@ -43,7 +48,11 @@
   color: var(--color-text-shift);
 }
 
-.leftVr {
+.masterControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: center;
   padding-left: var(--space-md);
   border-left: var(--border-width-thin) solid var(--color-line);
 }

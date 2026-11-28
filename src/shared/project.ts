@@ -63,6 +63,7 @@ export const projectSettingsSchema = z.strictObject({
   segments: z.array(storedSegmentSchema),
   loopSettings: loopSettingsSchema,
   masterGainDb: finiteNumberSchema,
+  masterSpeed: finiteNumberSchema,
   defaultDelayBeforeMs: finiteNumberSchema,
   defaultPrerollMs: finiteNumberSchema,
   defaultPostrollMs: finiteNumberSchema,
