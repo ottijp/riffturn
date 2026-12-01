@@ -99,7 +99,10 @@ export function PracticeSessionPage() {
   }
   const showProjectInfo = async (targetProjectId: string) => {
     try {
-      setProjectInfo(await desktopApi().getProject(targetProjectId))
+      const project = await desktopApi().getProject(targetProjectId)
+      setProjectInfo(
+        project && targetProjectId === projectId ? { ...project, title, description } : project,
+      )
     } catch {
       return
     }
@@ -329,7 +332,6 @@ export function PracticeSessionPage() {
           onShowProjectInfo={() => {
             if (currentProject) void showProjectInfo(currentProject.projectId)
           }}
-          onTitleChange={setTitle}
           projectInfoAvailable={currentProject !== null}
           title={title}
         />
@@ -419,11 +421,22 @@ export function PracticeSessionPage() {
       <ProjectInfoDialog
         project={projectInfo}
         onClose={() => setProjectInfo(null)}
-        onSaveDescription={(nextDescription) => {
-          setDescription(nextDescription)
-          setProjectInfo((current) =>
-            current ? { ...current, description: nextDescription } : current,
-          )
+        onSave={async (nextTitle, nextDescription) => {
+          if (!projectInfo) return
+          if (projectInfo.projectId === projectId) {
+            setTitle(nextTitle)
+            setDescription(nextDescription)
+            return
+          }
+          const latest = await desktopApi().getProject(projectInfo.projectId)
+          if (!latest) throw new Error('Project not found.')
+          await desktopApi().saveProject({
+            ...latest,
+            title: nextTitle,
+            description: nextDescription,
+            updatedAt: Date.now(),
+          })
+          await projectState.refresh()
         }}
       />
       <AudioReloadPrompt

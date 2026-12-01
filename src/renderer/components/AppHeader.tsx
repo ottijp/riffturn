@@ -1,13 +1,10 @@
-import { Info, PanelLeftOpen, Pencil } from 'lucide-react'
-import { useState } from 'react'
+import { Info, PanelLeftOpen } from 'lucide-react'
 import styles from './AppHeader.module.css'
 import { IconButton } from './Button'
-import { RenameDialog } from './RenameDialog'
 
 type AppHeaderProps = {
   onOpenProjectDrawer: () => void
   onShowProjectInfo: () => void
-  onTitleChange: (title: string) => void
   projectInfoAvailable: boolean
   title: string
 }
@@ -15,12 +12,9 @@ type AppHeaderProps = {
 export function AppHeader({
   onOpenProjectDrawer,
   onShowProjectInfo,
-  onTitleChange,
   projectInfoAvailable,
   title,
 }: AppHeaderProps) {
-  const [renaming, setRenaming] = useState(false)
-
   return (
     <header className={styles.header}>
       <div className={styles.headerActions}>
@@ -37,14 +31,6 @@ export function AppHeader({
       <div className={styles.titleActions}>
         <h1 className={styles.title}>{title}</h1>
         <IconButton
-          aria-label="Edit Project name"
-          title="Edit Project name"
-          variant="secondary"
-          onClick={() => setRenaming(true)}
-        >
-          <Pencil />
-        </IconButton>
-        <IconButton
           className={styles.projectInfoButton}
           aria-label="Show project information"
           title="Show project information"
@@ -55,14 +41,6 @@ export function AppHeader({
           <Info />
         </IconButton>
       </div>
-      {renaming && (
-        <RenameDialog
-          label="Project name"
-          value={title}
-          onClose={() => setRenaming(false)}
-          onSave={onTitleChange}
-        />
-      )}
     </header>
   )
 }

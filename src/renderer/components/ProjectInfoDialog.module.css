@@ -1,3 +1,8 @@
+.form {
+  display: grid;
+  gap: var(--space-md);
+}
+
 .formItem {
   display: grid;
   gap: var(--space-xs);
@@ -11,10 +16,6 @@
 .formItem textarea {
   min-height: 6rem;
   resize: vertical;
-}
-
-.formItem button {
-  justify-self: start;
 }
 
 .formItem time {
