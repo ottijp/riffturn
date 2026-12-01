@@ -56,3 +56,7 @@
   padding-left: var(--space-md);
   border-left: var(--border-width-thin) solid var(--color-line);
 }
+
+.masterControlItem {
+  width: 10rem;
+}

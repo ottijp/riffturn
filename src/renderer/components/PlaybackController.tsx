@@ -134,6 +134,7 @@ export function PlaybackController({
             step={0.05}
             value={masterSpeed}
             onChange={onMasterSpeedChange}
+            className={styles.masterControlItem}
           />
           <Slider
             label="Master Volume"
@@ -144,6 +145,7 @@ export function PlaybackController({
             step={1}
             value={masterGainDb}
             onChange={onMasterGainChange}
+            className={styles.masterControlItem}
           />
         </div>
       </div>
