@@ -34,7 +34,7 @@
     "desktop:build:mac": "npm run build && electron-builder --mac --arm64 --publish=never",
     "desktop:build:win": "npm run build && electron-builder --win --x64 --publish=never",
     "desktop:build:linux": "npm run build && electron-builder --linux --x64 --publish=never",
-    "check-license": "license-checker --onlyAllow \"MIT;BSD-3-Clause;BSD-2-Clause;0BSD;ISC;Apache-2.0;Python-2.0;CC-BY-4.0;BlueOak-1.0.0;LGPL-3.0-or-later;CC0-1.0;WTFPL\" --unknown --summary --excludePackages=\"spdx-exceptions@2.5.0;lightningcss-darwin-arm64@1.33.0;lightningcss@1.33.0\""
+    "check-license": "license-checker --onlyAllow \"MIT;BSD-3-Clause;BSD-2-Clause;0BSD;ISC;Apache-2.0;Python-2.0;CC-BY-4.0;BlueOak-1.0.0;LGPL-3.0-or-later;CC0-1.0;WTFPL\" --unknown --summary --excludePackages=\"spdx-exceptions@2.5.0;lightningcss-darwin-arm64@1.33.0;lightningcss-linux-x64-gnu@1.33.0;lightningcss@1.33.0\""
   },
   "dependencies": {
     "better-sqlite3": "^13.0.3",

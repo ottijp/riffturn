@@ -69,5 +69,7 @@ npm run desktop:build:linux
   - [Creative Commons Attribution 3.0 Unported](https://creativecommons.org/licenses/by/3.0/)でライセンスされている．
 - [lightningcss-darwin-arm64 1.33.0](https://www.npmjs.com/package/lightningcss-darwin-arm64/v/1.33.0)
   - [Mozilla Public License 2.0](https://www.mozilla.org/en-US/MPL/2.0/)でライセンスされている．
+- [lightningcss-linux-x64-gnu 1.33.0](https://www.npmjs.com/package/lightningcss-linux-x64-gnu/v/1.33.0)
+  - [Mozilla Public License 2.0](https://www.mozilla.org/en-US/MPL/2.0/)でライセンスされている．
 - [lightningcss 1.33.0](https://www.npmjs.com/package/lightningcss/v/1.33.0)
   - [Mozilla Public License 2.0](https://www.mozilla.org/en-US/MPL/2.0/)でライセンスされている．
