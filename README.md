@@ -60,4 +60,15 @@ npm run desktop:build:linux
 
 ### License
 
-[MIT](LICENSE.txt)
+This project is licensed under the [MIT License](LICENSE.txt).
+
+## Third-party notices
+
+- [spdx-exceptions 2.5.0](https://www.npmjs.com/package/spdx-exceptions/v/2.5.0)
+  - Copyright © 2010–2015 Linux Foundation and its Contributors.
+  - Licensed under [Creative Commons Attribution 3.0 Unported](https://creativecommons.org/licenses/by/3.0/).
+- [lightningcss-darwin-arm64 1.33.0](https://www.npmjs.com/package/lightningcss-darwin-arm64/v/1.33.0)
+  - Licensed under the [Mozilla Public License 2.0](https://www.mozilla.org/en-US/MPL/2.0/).
+- [lightningcss 1.33.0](https://www.npmjs.com/package/lightningcss/v/1.33.0)
+  - Licensed under the [Mozilla Public License 2.0](https://www.mozilla.org/en-US/MPL/2.0/).
+
