@@ -71,6 +71,8 @@ This project is licensed under the [MIT License](LICENSE.txt).
   - Licensed under the [Mozilla Public License 2.0](https://www.mozilla.org/en-US/MPL/2.0/).
 - [lightningcss-linux-x64-gnu 1.33.0](https://www.npmjs.com/package/lightningcss-linux-x64-gnu/v/1.33.0)
   - Licensed under the [Mozilla Public License 2.0](https://www.mozilla.org/en-US/MPL/2.0/).
+- [lightningcss-linux-x64-musl 1.33.0](https://www.npmjs.com/package/lightningcss-linux-x64-musl/v/1.33.0)
+  - Licensed under the [Mozilla Public License 2.0](https://www.mozilla.org/en-US/MPL/2.0/).
 - [lightningcss-win32-x64-msvc 1.33.0](https://www.npmjs.com/package/lightningcss-win32-x64-msvc/v/1.33.0)
   - Licensed under the [Mozilla Public License 2.0](https://www.mozilla.org/en-US/MPL/2.0/).
 - [lightningcss 1.33.0](https://www.npmjs.com/package/lightningcss/v/1.33.0)
