@@ -1,4 +1,5 @@
 import { formatDuration } from '../lib/format'
+import type { useAudioOutput } from '../hooks/useAudioOutput'
 import type { LoopMode, SavedLoopPreset, StoredSegment } from '../../shared/project'
 import { PlaybackController } from './PlaybackController'
 import { PracticeSettingsPanel } from './PracticeSettingsPanel'
@@ -11,6 +12,7 @@ import styles from './TimelineWorkspace.module.css'
 type TimelineWorkspaceProps = {
   activeSegment: StoredSegment
   audioLoading: boolean
+  audioOutput: ReturnType<typeof useAudioOutput>
   canvasRef: React.RefObject<HTMLCanvasElement | null>
   currentTime: number
   defaultDelayBeforeMs: number
@@ -60,6 +62,7 @@ type TimelineWorkspaceProps = {
 export function TimelineWorkspace({
   activeSegment,
   audioLoading,
+  audioOutput,
   canvasRef,
   currentTime,
   defaultDelayBeforeMs,
@@ -138,6 +141,7 @@ export function TimelineWorkspace({
       <PlaybackController
         activeSegment={activeSegment}
         audioLoading={audioLoading}
+        audioOutput={audioOutput}
         currentTime={currentTime}
         duration={duration}
         formatTime={formatDuration}

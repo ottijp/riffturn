@@ -169,6 +169,7 @@ export function useAudioTransport({
   }
   return {
     activeSegment,
+    audioRef,
     audioLoading,
     audioProps,
     clearSource,

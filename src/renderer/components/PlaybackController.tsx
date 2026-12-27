@@ -1,5 +1,6 @@
 import { Pause, Play, RotateCcw, StepBack, StepForward } from 'lucide-react'
 import type { LoopMode, StoredSegment } from '../../shared/project'
+import type { useAudioOutput } from '../hooks/useAudioOutput'
 import { formatGainDb } from '../lib/format'
 import styles from './PlaybackController.module.css'
 import { Button, IconButton } from './Button'
@@ -9,6 +10,7 @@ import { Slider } from './Slider'
 type PlaybackControllerProps = {
   activeSegment: StoredSegment
   audioLoading: boolean
+  audioOutput: ReturnType<typeof useAudioOutput>
   currentTime: number
   duration: number
   formatTime: (value: number) => string
@@ -30,6 +32,7 @@ type PlaybackControllerProps = {
 export function PlaybackController({
   activeSegment,
   audioLoading,
+  audioOutput,
   currentTime,
   duration,
   formatTime,
@@ -124,30 +127,49 @@ export function PlaybackController({
           <span className={styles.duration}> / {formatTime(duration)}</span>
           <TimelineToolbar activeSegment={activeSegment} masterSpeed={masterSpeed} />
         </div>
-        <div className={styles.masterControls}>
-          <Slider
-            label="Master Speed"
-            ariaLabel="Master speed"
-            formatValue={(value) => `${value.toFixed(2)}×`}
-            min={0.5}
-            max={1}
-            step={0.05}
-            value={masterSpeed}
-            onChange={onMasterSpeedChange}
-            className={styles.masterControlItem}
-          />
-          <Slider
-            label="Master Volume"
-            ariaLabel="Master volume"
-            formatValue={formatGainDb}
-            min={-48}
-            max={24}
-            step={1}
-            value={masterGainDb}
-            onChange={onMasterGainChange}
-            className={styles.masterControlItem}
-          />
-        </div>
+      </div>
+      <div className={styles.masterControls}>
+        <Slider
+          label="Master Speed"
+          ariaLabel="Master speed"
+          formatValue={(value) => `${value.toFixed(2)}×`}
+          min={0.5}
+          max={1}
+          step={0.05}
+          value={masterSpeed}
+          onChange={onMasterSpeedChange}
+          className={styles.masterControlItem}
+        />
+        <Slider
+          label="Master Volume"
+          ariaLabel="Master volume"
+          formatValue={formatGainDb}
+          min={-48}
+          max={24}
+          step={1}
+          value={masterGainDb}
+          onChange={onMasterGainChange}
+          className={styles.masterControlItem}
+        />
+        <label className={styles.outputControl}>
+          <span>Audio Output</span>
+          <select
+            value={audioOutput.selectedId}
+            disabled={audioOutput.busy}
+            onChange={(event) => audioOutput.select(event.target.value)}
+          >
+            <option value="">System Default</option>
+            {audioOutput.selectedId &&
+              !audioOutput.devices.some((device) => device.deviceId === audioOutput.selectedId) && (
+                <option value={audioOutput.selectedId}>Unavailable output device</option>
+              )}
+            {audioOutput.devices.map((device) => (
+              <option key={device.deviceId} value={device.deviceId}>
+                {device.label}
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
     </div>
   )

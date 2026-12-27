@@ -3,6 +3,7 @@ import type { ProjectRecord, ProjectSummary, StoredSegment } from '../../shared/
 import { desktopApi } from '../lib/desktop'
 import { readAudioFile } from '../lib/audio-file'
 import { useAudioTransport } from '../hooks/useAudioTransport'
+import { useAudioOutput } from '../hooks/useAudioOutput'
 import { useLoopPresets } from '../hooks/useLoopPresets'
 import { usePracticeSettings } from '../hooks/usePracticeSettings'
 import { useProjects } from '../hooks/useProjects'
@@ -12,6 +13,7 @@ import { useWaveform } from '../hooks/useWaveform'
 import styles from '../App.module.css'
 import { AppHeader } from './AppHeader'
 import { Button } from './Button'
+import { Dialog, DialogActions, DialogActionsButton } from './Dialog'
 import { AudioReloadPrompt } from './AudioReloadPrompt'
 import { ProjectDrawer } from './ProjectDrawer'
 import { ProjectInfoDialog } from './ProjectInfoDialog'
@@ -55,6 +57,7 @@ export function PracticeSessionPage() {
     onMissingSource: openReloadPrompt,
     isProjectsLoading: () => projectsLoadingRef.current,
   })
+  const audioOutput = useAudioOutput(transport.audioRef)
   const applyProject = (project: ProjectRecord, suppliedAudio?: File) => {
     const loadId = sourceLoadIdRef.current + 1
     sourceLoadIdRef.current = loadId
@@ -344,6 +347,7 @@ export function PracticeSessionPage() {
         <TimelineWorkspace
           activeSegment={transport.activeSegment}
           audioLoading={transport.audioLoading}
+          audioOutput={audioOutput}
           canvasRef={waveform.canvasRef}
           currentTime={transport.currentTime}
           defaultDelayBeforeMs={settings.defaultDelayBeforeMs}
@@ -447,6 +451,18 @@ export function PracticeSessionPage() {
           void selectAudioFile(false)
         }}
       />
+      {audioOutput.error && (
+        <Dialog
+          closeLabel="Close audio output notification"
+          onClose={audioOutput.clearError}
+          title="Audio output"
+        >
+          <p role="alert">{audioOutput.error}</p>
+          <DialogActions>
+            <DialogActionsButton onClick={audioOutput.clearError}>OK</DialogActionsButton>
+          </DialogActions>
+        </Dialog>
+      )}
       <audio
         {...transport.audioProps}
         onError={() => {
